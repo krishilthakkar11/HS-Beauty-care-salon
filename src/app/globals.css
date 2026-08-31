@@ -411,27 +411,60 @@ body::after {
   font-weight: 600;
 }
 
-/* ── Service Cards Grid ── */
+/* ── Service Cards Grid & Horizontal Track ── */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 24px;
 }
+
+.services-horizontal-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 12px 10px 24px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 149, 106, 0.4) transparent;
+}
+
+.services-horizontal-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.services-horizontal-track::-webkit-scrollbar-track {
+  background: rgba(201, 149, 106, 0.05);
+  border-radius: 10px;
+}
+
+.services-horizontal-track::-webkit-scrollbar-thumb {
+  background: rgba(201, 149, 106, 0.4);
+  border-radius: 10px;
+}
+
+.services-horizontal-track::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
 .service-card {
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(201, 149, 106, 0.12);
-  border-radius: 12px;
-  padding: 28px;
+  border-radius: 14px;
+  padding: 32px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition: all 0.35s ease;
+  flex: 0 0 clamp(300px, 32vw, 380px);
+  scroll-snap-align: start;
 }
 .service-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(201, 149, 106, 0.35);
-  background: rgba(201, 149, 106, 0.04);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  background: rgba(201, 149, 106, 0.06);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 .service-card-header {
   display: flex;
@@ -484,12 +517,43 @@ body::after {
 }
 .service-book-link:hover { color: var(--gold-bright); }
 
-/* ── Bridal Packages ── */
+/* ── Bridal Packages & Horizontal Track ── */
 .bridal-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 30px;
 }
+
+.bridal-horizontal-track {
+  display: flex;
+  gap: 26px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 16px 10px 24px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 149, 106, 0.4) transparent;
+}
+
+.bridal-horizontal-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.bridal-horizontal-track::-webkit-scrollbar-track {
+  background: rgba(201, 149, 106, 0.05);
+  border-radius: 10px;
+}
+
+.bridal-horizontal-track::-webkit-scrollbar-thumb {
+  background: rgba(201, 149, 106, 0.4);
+  border-radius: 10px;
+}
+
+.bridal-horizontal-track::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
 .bridal-card {
   background: linear-gradient(180deg, rgba(20, 17, 14, 0.8) 0%, rgba(14, 12, 10, 0.95) 100%);
   border: 1px solid rgba(201, 149, 106, 0.18);
@@ -500,6 +564,8 @@ body::after {
   flex-direction: column;
   justify-content: space-between;
   transition: all 0.4s ease;
+  flex: 0 0 clamp(320px, 36vw, 420px);
+  scroll-snap-align: start;
 }
 .bridal-card.featured {
   border-color: var(--gold);

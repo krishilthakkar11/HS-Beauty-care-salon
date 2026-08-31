@@ -22,8 +22,25 @@ export default function BrandPage() {
   const [founder, setFounder] = useState<any>(initialFounder);
   const [settings, setSettings] = useState<any>(initialSettings);
 
-  // Gallery Horizontal Scroll Ref
+  // Horizontal Scroll Carousel Refs
+  const servicesTrackRef = useRef<HTMLDivElement>(null);
+  const bridalTrackRef = useRef<HTMLDivElement>(null);
   const galleryTrackRef = useRef<HTMLDivElement>(null);
+
+  const scrollServices = (direction: "left" | "right") => {
+    if (servicesTrackRef.current) {
+      const scrollAmount = direction === "left" ? -380 : 380;
+      servicesTrackRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
+
+  const scrollBridal = (direction: "left" | "right") => {
+    if (bridalTrackRef.current) {
+      const scrollAmount = direction === "left" ? -400 : 400;
+      bridalTrackRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
+
   const scrollGallery = (direction: "left" | "right") => {
     if (galleryTrackRef.current) {
       const scrollAmount = direction === "left" ? -380 : 380;
@@ -207,30 +224,50 @@ export default function BrandPage() {
           ))}
         </div>
 
-        {/* Service Cards Grid */}
-        <div className="services-grid">
-          {filteredServices.map((srv, idx) => (
-            <div key={srv.id || idx} className="service-card" data-reveal data-delay={String((idx % 3) + 1)}>
-              <div>
-                <div className="service-card-header">
-                  <h3>{srv.name}</h3>
-                  <span className="service-price">{srv.price}</span>
+        {/* Horizontal Services Track */}
+        <div className="gallery-carousel-wrap" data-reveal data-delay="2">
+          {/* Previous Arrow */}
+          <button
+            className="gallery-nav-btn prev"
+            onClick={() => scrollServices("left")}
+            aria-label="Previous services"
+          >
+            ←
+          </button>
+
+          <div className="services-horizontal-track" ref={servicesTrackRef}>
+            {filteredServices.map((srv, idx) => (
+              <div key={srv.id || idx} className="service-card">
+                <div>
+                  <div className="service-card-header">
+                    <h3>{srv.name}</h3>
+                    <span className="service-price">{srv.price}</span>
+                  </div>
+                  <p className="service-desc">{srv.description}</p>
                 </div>
-                <p className="service-desc">{srv.description}</p>
+                <div className="service-footer">
+                  <span className="service-duration">{srv.duration || "Bespoke"}</span>
+                  <a
+                    href={waLink(`Hi, I would like to book an appointment for: ${srv.name} (${srv.price})`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="service-book-link"
+                  >
+                    Book Session →
+                  </a>
+                </div>
               </div>
-              <div className="service-footer">
-                <span className="service-duration">{srv.duration || "Bespoke"}</span>
-                <a
-                  href={waLink(`Hi, I would like to book an appointment for: ${srv.name} (${srv.price})`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="service-book-link"
-                >
-                  Book Session →
-                </a>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* Next Arrow */}
+          <button
+            className="gallery-nav-btn next"
+            onClick={() => scrollServices("right")}
+            aria-label="Next services"
+          >
+            →
+          </button>
         </div>
       </section>
 
@@ -246,44 +283,63 @@ export default function BrandPage() {
           </p>
         </div>
 
-        <div className="bridal-grid">
-          {bridal.map((pkg, idx) => (
-            <div
-              key={pkg.id || idx}
-              className={`bridal-card ${pkg.badge ? "featured" : ""}`}
-              data-reveal
-              data-delay={String((idx % 3) + 1)}
-            >
-              {pkg.badge && <span className="bridal-badge">{pkg.badge}</span>}
-              <div>
-                <h3>{pkg.title}</h3>
-                <p className="bridal-subtitle">{pkg.subtitle}</p>
-                {pkg.price ? (
-                  <div className="bridal-price">
-                    {pkg.price} <span style={{ fontSize: 13, color: "var(--text-dim)", fontWeight: 400 }}>/ package</span>
-                  </div>
-                ) : (
-                  <div className="bridal-price" style={{ fontSize: "16px", color: "var(--gold)", letterSpacing: "0.05em", fontWeight: 500 }}>
-                    Price on Consultation
-                  </div>
-                )}
-                <ul className="bridal-features">
-                  {pkg.features?.map((f: string, i: number) => (
-                    <li key={i}>{f}</li>
-                  ))}
-                </ul>
-              </div>
-              <a
-                href={waLink(`Hello, I would like to inquire about the ${pkg.title} bridal package.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta-btn"
-                style={{ width: "100%", justifyContent: "center", textAlign: "center" }}
+        {/* Horizontal Bridal Packages Track */}
+        <div className="gallery-carousel-wrap" data-reveal data-delay="2">
+          {/* Previous Arrow */}
+          <button
+            className="gallery-nav-btn prev"
+            onClick={() => scrollBridal("left")}
+            aria-label="Previous bridal package"
+          >
+            ←
+          </button>
+
+          <div className="bridal-horizontal-track" ref={bridalTrackRef}>
+            {bridal.map((pkg, idx) => (
+              <div
+                key={pkg.id || idx}
+                className={`bridal-card ${pkg.badge ? "featured" : ""}`}
               >
-                <span>Inquire &amp; Reserve</span>
-              </a>
-            </div>
-          ))}
+                {pkg.badge && <span className="bridal-badge">{pkg.badge}</span>}
+                <div>
+                  <h3>{pkg.title}</h3>
+                  <p className="bridal-subtitle">{pkg.subtitle}</p>
+                  {pkg.price ? (
+                    <div className="bridal-price">
+                      {pkg.price} <span style={{ fontSize: 13, color: "var(--text-dim)", fontWeight: 400 }}>/ package</span>
+                    </div>
+                  ) : (
+                    <div className="bridal-price" style={{ fontSize: "16px", color: "var(--gold)", letterSpacing: "0.05em", fontWeight: 500 }}>
+                      Price on Consultation
+                    </div>
+                  )}
+                  <ul className="bridal-features">
+                    {pkg.features?.map((f: string, i: number) => (
+                      <li key={i}>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+                <a
+                  href={waLink(`Hello, I would like to inquire about the ${pkg.title} bridal package.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cta-btn"
+                  style={{ width: "100%", justifyContent: "center", textAlign: "center" }}
+                >
+                  <span>Inquire &amp; Reserve</span>
+                </a>
+              </div>
+            ))}
+          </div>
+
+          {/* Next Arrow */}
+          <button
+            className="gallery-nav-btn next"
+            onClick={() => scrollBridal("right")}
+            aria-label="Next bridal package"
+          >
+            →
+          </button>
         </div>
       </section>
 
