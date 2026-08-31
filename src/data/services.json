@@ -1,0 +1,58 @@
+[
+  {
+    "id": "srv-2",
+    "name": "Global Color & Balayage Artistry",
+    "category": "Hair",
+    "price": "₹4,500+",
+    "duration": "120 mins",
+    "description": "Custom color mapping with ammonia-free premium formulations and glossing treatment."
+  },
+  {
+    "id": "srv-3",
+    "name": "Keratin & Botoplex Deep Therapy",
+    "category": "Hair",
+    "price": "₹5,500+",
+    "duration": "150 mins",
+    "description": "Intensive protein reconstruction treatment for silk-smooth, frizz-free, luminous hair."
+  },
+  {
+    "id": "srv-4",
+    "name": "Hydra-Luxe Facial & Skin Infusion",
+    "category": "Skin",
+    "price": "₹3,200",
+    "duration": "60 mins",
+    "description": "Multi-step deep pore cleansing, exfoliation, antioxidant serum infusion, and LED phototherapy."
+  },
+  {
+    "id": "srv-5",
+    "name": "Gold Radiance Bridal Facial",
+    "category": "Skin",
+    "price": "₹4,800",
+    "duration": "75 mins",
+    "description": "24K pure gold leaf infusion ritual for unmatched bridal glow and firm skin texture."
+  },
+  {
+    "id": "srv-6",
+    "name": "Luxury Gel Extensions & Nail Art",
+    "category": "Nails",
+    "price": "₹2,400",
+    "duration": "90 mins",
+    "description": "Sculpted gel extensions with custom hand-painted floral, chrome, or French bridal artwork."
+  },
+  {
+    "id": "srv-7",
+    "name": "Signature Spa Pedicure & Manicure",
+    "category": "Nails",
+    "price": "₹1,800",
+    "duration": "60 mins",
+    "description": "Exfoliating rose-petal soak, dead skin peel, paraffin wax wrap, and gentle massage."
+  },
+  {
+    "id": "srv-8",
+    "name": "Party & Occasion Glam Makeover",
+    "category": "Makeup",
+    "price": "₹3,500",
+    "duration": "90 mins",
+    "description": "High-definition airbrush makeup, mink lashes, hair setting, and designer dupatta draping."
+  }
+]

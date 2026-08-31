@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Large raw assets & temp media
+images/
+videos/
+public/frames/_tmp/
+public/img/hero-mobile.png
+build_frames.py
+check_size.ps1

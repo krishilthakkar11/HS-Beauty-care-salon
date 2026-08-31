@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rev-1",
+    "name": "Priya Mehra",
+    "role": "Bridal Client",
+    "rating": 5,
+    "text": "I walked in nervous and walked out radiant. Hiral and her team treated me like royalty for my wedding day. The makeup lasted all 14 hours without a single smudge!",
+    "date": "2 weeks ago"
+  },
+  {
+    "id": "rev-2",
+    "name": "Ananya Sharma",
+    "role": "Keratin & Color Client",
+    "rating": 5,
+    "text": "The best hair salon experience in the city. The salon interior is breathtaking and the precision with which they do balayage is international level. Highly recommended!",
+    "date": "1 month ago"
+  },
+  {
+    "id": "rev-3",
+    "name": "Ritu Patel",
+    "role": "Hydra Facial Client",
+    "rating": 5,
+    "text": "HS Beauty Care is a sanctuary of calm. The Hydra facial gave me an instant glow that lasted for weeks. The attention to hygiene and luxury service is unmatched.",
+    "date": "2 months ago"
+  }
+]

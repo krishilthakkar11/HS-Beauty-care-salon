@@ -1,0 +1,15 @@
+{
+  "name": "Hiral Soni",
+  "title": "Owner & Master Stylist",
+  "kicker": "The Visionary Behind the Chair",
+  "image": "/img/hiral.png",
+  "quote": "Every woman deserves a sanctuary where her inner royalty is honored and revealed.",
+  "bioParagraph1": "With over a decade of passion and precision, Hiral Soni built HS Beauty Care from a dream into one of the most sought-after luxury salons in the city. Her philosophy is simple — every client deserves to leave feeling like royalty.",
+  "bioParagraph2": "Trained in advanced hair artistry and bridal styling, Hiral blends her deep love for Indian heritage with modern international techniques, creating bespoke transformations tailored to each individual.",
+  "stats": [
+    { "value": "5000+", "label": "Happy Clients" },
+    { "value": "12", "label": "Master Stylists" },
+    { "value": "10+", "label": "Years Excellence" },
+    { "value": "100%", "label": "Cruelty-Free Products" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "count": 273,
+  "pattern": "frames/salon/frame_%03d.webp",
+  "fps": 12,
+  "duration": 22.733008,
+  "chapters": [
+    {
+      "name": "Salon Arrival",
+      "clip": "clip1",
+      "start": 0.0,
+      "end": 0.192
+    },
+    {
+      "name": "Tools Close-Up",
+      "clip": "clip3",
+      "start": 0.183,
+      "end": 0.535
+    },
+    {
+      "name": "Blue Sofa",
+      "clip": "clip4",
+      "start": 0.526,
+      "end": 0.878
+    },
+    {
+      "name": "Jewellery Finale",
+      "clip": "clip5",
+      "start": 0.87,
+      "end": 1.0
+    }
+  ]
+}

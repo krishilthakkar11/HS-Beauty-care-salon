@@ -1,0 +1,42 @@
+[
+  {
+    "id": "bdl-1",
+    "title": "Royal Heritage Bridal",
+    "subtitle": "For the grand wedding day",
+    "badge": "Signature",
+    "price": "₹28,000",
+    "features": [
+      "HD / Airbrush Bridal Makeup by Master Stylist",
+      "Signature Royal Hair Styling with Real Floral Accents",
+      "Designer Jewelry Setting & Saree / Dupatta Draping",
+      "Luxe Pre-Bridal Skin Glow Ritual (1 Week Prior)",
+      "Complimentary Touch-Up Kit & Lashes"
+    ]
+  },
+  {
+    "id": "bdl-2",
+    "title": "Sangeet & Cocktail Glam",
+    "subtitle": "Radiant, high-energy party aesthetic",
+    "badge": "Most Popular",
+    "price": "₹15,000",
+    "features": [
+      "Waterproof High-Shine Glam Makeup",
+      "Modern Textured Waves / Hollywood Curls",
+      "Luxe Lash Application & Brow Sculpting",
+      "Outfit Draping & Accessory Styling"
+    ]
+  },
+  {
+    "id": "bdl-3",
+    "title": "Engagement & Reception Elegance",
+    "subtitle": "Understated regal sophistication",
+    "badge": "",
+    "price": "₹18,000",
+    "features": [
+      "Dewy Glass-Skin Finish Makeup",
+      "Intricate Updo or Sleek Voluminous Curls",
+      "Dupatta / Gown Draping & Placement",
+      "Pre-Event Hydration Face Mask Treatment"
+    ]
+  }
+]
