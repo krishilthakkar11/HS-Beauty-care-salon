@@ -269,6 +269,17 @@ export default function BrandPage() {
             →
           </button>
         </div>
+
+        {/* View All Services Button */}
+        <div data-reveal data-delay="3" style={{ textAlign: "center", marginTop: 32 }}>
+          <Link
+            href="/services"
+            className="cta-btn"
+            style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "14px 32px" }}
+          >
+            <span>✨ View All Services ({services.length}+) →</span>
+          </Link>
+        </div>
       </section>
 
       {/* ── 4. Bridal Packages Section ── */}
