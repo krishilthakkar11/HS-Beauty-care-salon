@@ -28,6 +28,8 @@ export default function AdminPage() {
   const [uploading, setUploading] = useState(false);
   const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
   const [editingBridalId, setEditingBridalId] = useState<string | null>(null);
+  const [draggedServiceIdx, setDraggedServiceIdx] = useState<number | null>(null);
+  const [dragOverServiceIdx, setDragOverServiceIdx] = useState<number | null>(null);
 
   // Gallery category management
   const [galleryCategories, setGalleryCategories] = useState<string[]>(["Bridal", "Hair", "Nails"]);
@@ -634,9 +636,40 @@ export default function AdminPage() {
             <div className="admin-card">
               <div className="admin-card-header">
                 <h3 className="admin-card-title">Current Services ({services.length})</h3>
+                <span style={{ fontSize: 11, color: "#a89f91" }}>⠿ Drag to reorder</span>
               </div>
               {services.map((s, idx) => (
-                <div key={s.id || idx} className="admin-item-row" style={{ flexDirection: editingServiceId === s.id ? "column" : undefined, alignItems: editingServiceId === s.id ? "stretch" : undefined }}>
+                <div
+                  key={s.id || idx}
+                  className={`admin-item-row admin-draggable ${dragOverServiceIdx === idx ? "drag-over" : ""} ${draggedServiceIdx === idx ? "dragging" : ""}`}
+                  draggable={editingServiceId !== s.id}
+                  onDragStart={(e) => {
+                    setDraggedServiceIdx(idx);
+                    e.dataTransfer.effectAllowed = "move";
+                  }}
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    e.dataTransfer.dropEffect = "move";
+                    setDragOverServiceIdx(idx);
+                  }}
+                  onDragLeave={() => setDragOverServiceIdx(null)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    if (draggedServiceIdx === null || draggedServiceIdx === idx) {
+                      setDraggedServiceIdx(null);
+                      setDragOverServiceIdx(null);
+                      return;
+                    }
+                    const reordered = [...services];
+                    const [moved] = reordered.splice(draggedServiceIdx, 1);
+                    reordered.splice(idx, 0, moved);
+                    setDraggedServiceIdx(null);
+                    setDragOverServiceIdx(null);
+                    handleSaveServices(reordered);
+                  }}
+                  onDragEnd={() => { setDraggedServiceIdx(null); setDragOverServiceIdx(null); }}
+                  style={{ flexDirection: editingServiceId === s.id ? "column" : undefined, alignItems: editingServiceId === s.id ? "stretch" : undefined }}
+                >
                   {editingServiceId === s.id ? (
                     /* ── Inline Edit Mode ── */
                     <>
@@ -706,9 +739,12 @@ export default function AdminPage() {
                   ) : (
                     /* ── Normal View Mode ── */
                     <>
-                      <div className="admin-item-info">
-                        <h4>{s.name}</h4>
-                        <p>{s.description || "No description"} {s.duration ? `• ${s.duration}` : ""}</p>
+                      <div style={{ display: "flex", alignItems: "center", gap: 12, flex: 1, minWidth: 0 }}>
+                        <span className="admin-drag-handle" title="Drag to reorder">☰</span>
+                        <div className="admin-item-info" style={{ flex: 1, minWidth: 0 }}>
+                          <h4>{s.name}</h4>
+                          <p>{s.description || "No description"} {s.duration ? `• ${s.duration}` : ""}</p>
+                        </div>
                       </div>
                       <div className="admin-item-meta">
                         <button

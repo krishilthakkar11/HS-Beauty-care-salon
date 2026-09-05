@@ -607,3 +607,36 @@
 .admin-home-toggle-label span {
   letter-spacing: 0.02em;
 }
+
+/* ── Drag & Drop Reorder ── */
+.admin-drag-handle {
+  cursor: grab;
+  font-size: 18px;
+  color: #a89f91;
+  opacity: 0.4;
+  transition: all 0.2s;
+  user-select: none;
+  flex-shrink: 0;
+  padding: 4px;
+}
+
+.admin-drag-handle:hover {
+  opacity: 1;
+  color: #c9956a;
+}
+
+.admin-draggable {
+  cursor: default;
+  transition: all 0.2s ease;
+}
+
+.admin-draggable.dragging {
+  opacity: 0.4;
+  border-color: rgba(201, 149, 106, 0.4);
+  background: rgba(201, 149, 106, 0.05);
+}
+
+.admin-draggable.drag-over {
+  border-top: 2px solid #c9956a;
+  margin-top: -1px;
+}
