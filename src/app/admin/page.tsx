@@ -26,6 +26,7 @@ export default function AdminPage() {
   const [newGallery, setNewGallery] = useState({ title: "", category: "Ambiance", image: "", type: "image" as "image" | "video", show_on_home: true });
   const [newReview, setNewReview] = useState({ name: "", role: "Client", rating: 5, text: "", date: "Recently" });
   const [uploading, setUploading] = useState(false);
+  const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
 
   // Gallery category management
   const [galleryCategories, setGalleryCategories] = useState<string[]>(["Bridal", "Hair", "Nails"]);
@@ -278,10 +279,19 @@ export default function AdminPage() {
   };
 
   const handleAddService = () => {
-    if (!newService.name || !newService.price) return alert("Please provide service name & price");
+    if (!newService.name) return alert("Please provide a service name");
     const item = { ...newService, id: `srv-${Date.now()}` };
     handleSaveServices([...services, item]);
     setNewService({ name: "", category: "Hair", price: "", duration: "", description: "", show_on_home: true });
+  };
+
+  const handleEditService = (id: string, field: string, value: string) => {
+    setServices((prev) => prev.map((s) => s.id === id ? { ...s, [field]: value } : s));
+  };
+
+  const handleSaveEditService = () => {
+    handleSaveServices(services);
+    setEditingServiceId(null);
   };
 
   const handleDeleteService = (id: string) => {
@@ -564,7 +574,7 @@ export default function AdminPage() {
                   </select>
                 </div>
                 <div className="admin-form-group">
-                  <label>Price</label>
+                  <label>Price (Optional)</label>
                   <input
                     type="text"
                     className="admin-input"
@@ -616,30 +626,104 @@ export default function AdminPage() {
                 <h3 className="admin-card-title">Current Services ({services.length})</h3>
               </div>
               {services.map((s, idx) => (
-                <div key={s.id || idx} className="admin-item-row">
-                  <div className="admin-item-info">
-                    <h4>{s.name}</h4>
-                    <p>{s.description || "No description"} {s.duration ? `• ${s.duration}` : ""}</p>
-                  </div>
-                  <div className="admin-item-meta">
-                    <button
-                      className={`admin-home-toggle ${s.show_on_home !== false ? "active" : ""}`}
-                      title={s.show_on_home !== false ? "Shown on Home Page — click to hide" : "Hidden from Home Page — click to show"}
-                      onClick={() => {
-                        const updated = services.map((srv) =>
-                          srv.id === s.id ? { ...srv, show_on_home: !(srv.show_on_home !== false) } : srv
-                        );
-                        handleSaveServices(updated);
-                      }}
-                    >
-                      🏠
-                    </button>
-                    <span className="admin-tag">{s.category}</span>
-                    <span className="admin-price">{s.price}</span>
-                    <button onClick={() => handleDeleteService(s.id)} className="admin-btn admin-btn-danger" style={{ padding: "6px 12px" }}>
-                      Delete
-                    </button>
-                  </div>
+                <div key={s.id || idx} className="admin-item-row" style={{ flexDirection: editingServiceId === s.id ? "column" : undefined, alignItems: editingServiceId === s.id ? "stretch" : undefined }}>
+                  {editingServiceId === s.id ? (
+                    /* ── Inline Edit Mode ── */
+                    <>
+                      <div className="admin-grid-3" style={{ marginBottom: 12 }}>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Service Name</label>
+                          <input
+                            type="text"
+                            className="admin-input"
+                            value={s.name}
+                            onChange={(e) => handleEditService(s.id, "name", e.target.value)}
+                          />
+                        </div>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Category</label>
+                          <select
+                            className="admin-select"
+                            value={s.category}
+                            onChange={(e) => handleEditService(s.id, "category", e.target.value)}
+                          >
+                            {allServiceCategories.map((cat) => (
+                              <option key={cat} value={cat}>{cat}</option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Price (Optional)</label>
+                          <input
+                            type="text"
+                            className="admin-input"
+                            placeholder="e.g. ₹2,500"
+                            value={s.price || ""}
+                            onChange={(e) => handleEditService(s.id, "price", e.target.value)}
+                          />
+                        </div>
+                      </div>
+                      <div className="admin-grid-2" style={{ marginBottom: 12 }}>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Duration</label>
+                          <input
+                            type="text"
+                            className="admin-input"
+                            placeholder="e.g. 60 mins"
+                            value={s.duration || ""}
+                            onChange={(e) => handleEditService(s.id, "duration", e.target.value)}
+                          />
+                        </div>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Description</label>
+                          <input
+                            type="text"
+                            className="admin-input"
+                            value={s.description || ""}
+                            onChange={(e) => handleEditService(s.id, "description", e.target.value)}
+                          />
+                        </div>
+                      </div>
+                      <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+                        <button onClick={() => setEditingServiceId(null)} className="admin-btn admin-btn-outline" style={{ padding: "6px 14px" }}>
+                          Cancel
+                        </button>
+                        <button onClick={handleSaveEditService} className="admin-btn admin-btn-primary" style={{ padding: "6px 14px" }}>
+                          ✓ Save Changes
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    /* ── Normal View Mode ── */
+                    <>
+                      <div className="admin-item-info">
+                        <h4>{s.name}</h4>
+                        <p>{s.description || "No description"} {s.duration ? `• ${s.duration}` : ""}</p>
+                      </div>
+                      <div className="admin-item-meta">
+                        <button
+                          className={`admin-home-toggle ${s.show_on_home !== false ? "active" : ""}`}
+                          title={s.show_on_home !== false ? "Shown on Home Page — click to hide" : "Hidden from Home Page — click to show"}
+                          onClick={() => {
+                            const updated = services.map((srv) =>
+                              srv.id === s.id ? { ...srv, show_on_home: !(srv.show_on_home !== false) } : srv
+                            );
+                            handleSaveServices(updated);
+                          }}
+                        >
+                          🏠
+                        </button>
+                        <span className="admin-tag">{s.category}</span>
+                        <span className="admin-price">{s.price || "—"}</span>
+                        <button onClick={() => setEditingServiceId(s.id)} className="admin-btn admin-btn-outline" style={{ padding: "6px 12px" }}>
+                          Edit
+                        </button>
+                        <button onClick={() => handleDeleteService(s.id)} className="admin-btn admin-btn-danger" style={{ padding: "6px 12px" }}>
+                          Delete
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
