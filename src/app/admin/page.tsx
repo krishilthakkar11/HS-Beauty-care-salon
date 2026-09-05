@@ -27,6 +27,7 @@ export default function AdminPage() {
   const [newReview, setNewReview] = useState({ name: "", role: "Client", rating: 5, text: "", date: "Recently" });
   const [uploading, setUploading] = useState(false);
   const [editingServiceId, setEditingServiceId] = useState<string | null>(null);
+  const [editingBridalId, setEditingBridalId] = useState<string | null>(null);
 
   // Gallery category management
   const [galleryCategories, setGalleryCategories] = useState<string[]>(["Bridal", "Hair", "Nails"]);
@@ -340,6 +341,15 @@ export default function AdminPage() {
     if (confirm("Delete this bridal package?")) {
       handleSaveBridal(bridal.filter((b) => b.id !== id));
     }
+  };
+
+  const handleEditBridal = (id: string, field: string, value: any) => {
+    setBridal((prev) => prev.map((b) => b.id === id ? { ...b, [field]: value } : b));
+  };
+
+  const handleSaveEditBridal = () => {
+    handleSaveBridal(bridal);
+    setEditingBridalId(null);
   };
 
   // Gallery Actions
@@ -800,25 +810,95 @@ export default function AdminPage() {
                 <h3 className="admin-card-title">Existing Bridal Packages ({bridal.length})</h3>
               </div>
               {bridal.map((b, idx) => (
-                <div key={b.id || idx} className="admin-item-row" style={{ alignItems: "flex-start" }}>
-                  <div className="admin-item-info">
-                    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                      <h4>{b.title}</h4>
-                      {b.badge && <span className="admin-tag">{b.badge}</span>}
-                    </div>
-                    <p style={{ color: "#c9956a", marginBottom: 6 }}>{b.subtitle}</p>
-                    <ul style={{ margin: "6px 0 0 16px", padding: 0, fontSize: 12, color: "#a89f91" }}>
-                      {b.features?.map((f: string, i: number) => (
-                        <li key={i}>{f}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="admin-item-meta">
-                    <span className="admin-price">{b.price ? b.price : "Price on Request"}</span>
-                    <button onClick={() => handleDeleteBridal(b.id)} className="admin-btn admin-btn-danger" style={{ padding: "6px 12px" }}>
-                      Delete
-                    </button>
-                  </div>
+                <div key={b.id || idx} className="admin-item-row" style={{ alignItems: "flex-start", flexDirection: editingBridalId === b.id ? "column" : undefined }}>
+                  {editingBridalId === b.id ? (
+                    /* ── Inline Edit Mode ── */
+                    <>
+                      <div className="admin-grid-3" style={{ marginBottom: 12, width: "100%" }}>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Package Title</label>
+                          <input
+                            type="text"
+                            className="admin-input"
+                            value={b.title}
+                            onChange={(e) => handleEditBridal(b.id, "title", e.target.value)}
+                          />
+                        </div>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Subtitle / Occasion</label>
+                          <input
+                            type="text"
+                            className="admin-input"
+                            value={b.subtitle || ""}
+                            onChange={(e) => handleEditBridal(b.id, "subtitle", e.target.value)}
+                          />
+                        </div>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Starting Price (Optional)</label>
+                          <input
+                            type="text"
+                            className="admin-input"
+                            placeholder="e.g. ₹35,000"
+                            value={b.price || ""}
+                            onChange={(e) => handleEditBridal(b.id, "price", e.target.value)}
+                          />
+                        </div>
+                      </div>
+                      <div className="admin-grid-2" style={{ marginBottom: 12, width: "100%" }}>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>Badge (Optional)</label>
+                          <input
+                            type="text"
+                            className="admin-input"
+                            placeholder="e.g. Signature, Most Popular"
+                            value={b.badge || ""}
+                            onChange={(e) => handleEditBridal(b.id, "badge", e.target.value)}
+                          />
+                        </div>
+                        <div className="admin-form-group" style={{ marginBottom: 0 }}>
+                          <label>What&apos;s Included (1 feature per line)</label>
+                          <textarea
+                            className="admin-textarea"
+                            value={(b.features || []).join("\n")}
+                            onChange={(e) => handleEditBridal(b.id, "features", e.target.value.split("\n").map((f: string) => f.trim()).filter(Boolean))}
+                          />
+                        </div>
+                      </div>
+                      <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", width: "100%" }}>
+                        <button onClick={() => setEditingBridalId(null)} className="admin-btn admin-btn-outline" style={{ padding: "6px 14px" }}>
+                          Cancel
+                        </button>
+                        <button onClick={handleSaveEditBridal} className="admin-btn admin-btn-primary" style={{ padding: "6px 14px" }}>
+                          ✓ Save Changes
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    /* ── Normal View Mode ── */
+                    <>
+                      <div className="admin-item-info">
+                        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                          <h4>{b.title}</h4>
+                          {b.badge && <span className="admin-tag">{b.badge}</span>}
+                        </div>
+                        <p style={{ color: "#c9956a", marginBottom: 6 }}>{b.subtitle}</p>
+                        <ul style={{ margin: "6px 0 0 16px", padding: 0, fontSize: 12, color: "#a89f91" }}>
+                          {b.features?.map((f: string, i: number) => (
+                            <li key={i}>{f}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="admin-item-meta">
+                        <span className="admin-price">{b.price ? b.price : "Price on Request"}</span>
+                        <button onClick={() => setEditingBridalId(b.id)} className="admin-btn admin-btn-outline" style={{ padding: "6px 12px" }}>
+                          Edit
+                        </button>
+                        <button onClick={() => handleDeleteBridal(b.id)} className="admin-btn admin-btn-danger" style={{ padding: "6px 12px" }}>
+                          Delete
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </div>
               ))}
             </div>
