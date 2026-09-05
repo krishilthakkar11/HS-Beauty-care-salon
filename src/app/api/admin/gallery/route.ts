@@ -34,6 +34,7 @@ export async function POST(req: NextRequest) {
       category: item.category || "Ambiance",
       image: item.image,
       type: item.type || "image",
+      show_on_home: item.show_on_home !== false,
       sort_order: i,
     }));
 

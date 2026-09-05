@@ -36,6 +36,7 @@ export async function POST(req: NextRequest) {
       price: s.price || "",
       duration: s.duration || "",
       description: s.description || "",
+      show_on_home: s.show_on_home !== false,
       sort_order: i,
     }));
 

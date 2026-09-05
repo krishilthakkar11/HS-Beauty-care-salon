@@ -21,9 +21,9 @@ export default function AdminPage() {
   const [settings, setSettings] = useState<any>({});
 
   // Edit / Form States
-  const [newService, setNewService] = useState({ name: "", category: "Hair", price: "", duration: "", description: "" });
+  const [newService, setNewService] = useState({ name: "", category: "Hair", price: "", duration: "", description: "", show_on_home: true });
   const [newBridal, setNewBridal] = useState({ title: "", subtitle: "", badge: "", price: "", featuresText: "" });
-  const [newGallery, setNewGallery] = useState({ title: "", category: "Ambiance", image: "", type: "image" as "image" | "video" });
+  const [newGallery, setNewGallery] = useState({ title: "", category: "Ambiance", image: "", type: "image" as "image" | "video", show_on_home: true });
   const [newReview, setNewReview] = useState({ name: "", role: "Client", rating: 5, text: "", date: "Recently" });
   const [uploading, setUploading] = useState(false);
 
@@ -281,7 +281,7 @@ export default function AdminPage() {
     if (!newService.name || !newService.price) return alert("Please provide service name & price");
     const item = { ...newService, id: `srv-${Date.now()}` };
     handleSaveServices([...services, item]);
-    setNewService({ name: "", category: "Hair", price: "", duration: "", description: "" });
+    setNewService({ name: "", category: "Hair", price: "", duration: "", description: "", show_on_home: true });
   };
 
   const handleDeleteService = (id: string) => {
@@ -357,7 +357,7 @@ export default function AdminPage() {
     if (!newGallery.image) return alert("Please provide or upload an image or video");
     const item = { ...newGallery, id: `gal-${Date.now()}`, title: newGallery.title || "Salon Highlight" };
     handleSaveGallery([...gallery, item]);
-    setNewGallery({ title: "", category: "Ambiance", image: "", type: "image" });
+    setNewGallery({ title: "", category: "Ambiance", image: "", type: "image", show_on_home: true });
   };
 
   const handleDeleteGallery = (id: string) => {
@@ -596,6 +596,16 @@ export default function AdminPage() {
                   />
                 </div>
               </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 12 }}>
+                <label className="admin-home-toggle-label">
+                  <input
+                    type="checkbox"
+                    checked={newService.show_on_home}
+                    onChange={(e) => setNewService({ ...newService, show_on_home: e.target.checked })}
+                  />
+                  <span>🏠 Show on Home Page</span>
+                </label>
+              </div>
               <button onClick={handleAddService} className="admin-btn admin-btn-primary">
                 + Add Service
               </button>
@@ -612,6 +622,18 @@ export default function AdminPage() {
                     <p>{s.description || "No description"} {s.duration ? `• ${s.duration}` : ""}</p>
                   </div>
                   <div className="admin-item-meta">
+                    <button
+                      className={`admin-home-toggle ${s.show_on_home !== false ? "active" : ""}`}
+                      title={s.show_on_home !== false ? "Shown on Home Page — click to hide" : "Hidden from Home Page — click to show"}
+                      onClick={() => {
+                        const updated = services.map((srv) =>
+                          srv.id === s.id ? { ...srv, show_on_home: !(srv.show_on_home !== false) } : srv
+                        );
+                        handleSaveServices(updated);
+                      }}
+                    >
+                      🏠
+                    </button>
                     <span className="admin-tag">{s.category}</span>
                     <span className="admin-price">{s.price}</span>
                     <button onClick={() => handleDeleteService(s.id)} className="admin-btn admin-btn-danger" style={{ padding: "6px 12px" }}>
@@ -807,6 +829,16 @@ export default function AdminPage() {
                   )}
                 </div>
               )}
+              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 12 }}>
+                <label className="admin-home-toggle-label">
+                  <input
+                    type="checkbox"
+                    checked={newGallery.show_on_home}
+                    onChange={(e) => setNewGallery({ ...newGallery, show_on_home: e.target.checked })}
+                  />
+                  <span>🏠 Show on Home Page</span>
+                </label>
+              </div>
               <button onClick={handleAddGallery} className="admin-btn admin-btn-primary">
                 + Add to Gallery
               </button>
@@ -833,9 +865,23 @@ export default function AdminPage() {
                         <strong style={{ fontSize: 13, display: "block" }}>{g.title}</strong>
                         <span className="admin-tag">{g.category}</span>
                       </div>
-                      <button onClick={() => handleDeleteGallery(g.id)} className="admin-btn admin-btn-danger" style={{ padding: "4px 8px", fontSize: 11 }}>
-                        ✕
-                      </button>
+                      <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
+                        <button
+                          className={`admin-home-toggle ${g.show_on_home !== false ? "active" : ""}`}
+                          title={g.show_on_home !== false ? "Shown on Home Page — click to hide" : "Hidden from Home Page — click to show"}
+                          onClick={() => {
+                            const updated = gallery.map((gi) =>
+                              gi.id === g.id ? { ...gi, show_on_home: !(gi.show_on_home !== false) } : gi
+                            );
+                            handleSaveGallery(updated);
+                          }}
+                        >
+                          🏠
+                        </button>
+                        <button onClick={() => handleDeleteGallery(g.id)} className="admin-btn admin-btn-danger" style={{ padding: "4px 8px", fontSize: 11 }}>
+                          ✕
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}

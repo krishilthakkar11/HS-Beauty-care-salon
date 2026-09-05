@@ -111,13 +111,15 @@ export default function BrandPage() {
     };
   }, [services, bridal, gallery, reviews, activeServiceCat, activeGalleryCat]);
 
+  const homeServices = services.filter((s) => s.show_on_home !== false);
   const filteredServices = activeServiceCat === "All"
-    ? services
-    : services.filter((s) => s.category.toLowerCase() === activeServiceCat.toLowerCase());
+    ? homeServices
+    : homeServices.filter((s) => s.category.toLowerCase() === activeServiceCat.toLowerCase());
 
+  const homeGallery = gallery.filter((g) => g.show_on_home !== false);
   const filteredGallery = activeGalleryCat === "All"
-    ? gallery
-    : gallery.filter((g) => g.category.toLowerCase() === activeGalleryCat.toLowerCase());
+    ? homeGallery
+    : homeGallery.filter((g) => g.category.toLowerCase() === activeGalleryCat.toLowerCase());
 
   const waLink = (msg: string) =>
     `https://wa.me/${settings.whatsapp || "919727961680"}?text=${encodeURIComponent(msg)}`;
