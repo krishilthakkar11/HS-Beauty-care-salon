@@ -47,6 +47,12 @@ export default function AdminPage() {
   const [cropContext, setCropContext] = useState<"founder" | "gallery">("founder");
   const founderFileRef = useRef<HTMLInputElement>(null);
 
+  // Batch gallery files upload state (Max 10 files)
+  const MAX_BATCH_UPLOAD = 10;
+  const [selectedGalleryFiles, setSelectedGalleryFiles] = useState<{ file: File; previewUrl: string; type: "image" | "video" }[]>([]);
+  const [uploadProgress, setUploadProgress] = useState<{ current: number; total: number; currentFileName?: string } | null>(null);
+  const galleryFileInputRef = useRef<HTMLInputElement>(null);
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3000);
@@ -375,11 +381,122 @@ export default function AdminPage() {
     }
   };
 
-  const handleAddGallery = () => {
-    if (!newGallery.image) return alert("Please provide or upload an image or video");
-    const item = { ...newGallery, id: `gal-${Date.now()}`, title: newGallery.title || "Salon Highlight" };
-    handleSaveGallery([...gallery, item]);
-    setNewGallery({ title: "", category: "Ambiance", image: "", type: "image", show_on_home: true });
+  // ── Gallery Batch File Handlers (Max 10 files) ──
+  const handleGalleryFilesSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawFiles = Array.from(e.target.files || []);
+    if (rawFiles.length === 0) return;
+
+    if (rawFiles.length > MAX_BATCH_UPLOAD) {
+      alert(
+        `You selected ${rawFiles.length} files. A maximum of ${MAX_BATCH_UPLOAD} files can be uploaded at once to ensure fast and reliable uploads. Please select up to ${MAX_BATCH_UPLOAD} files.`
+      );
+      if (galleryFileInputRef.current) galleryFileInputRef.current.value = "";
+      return;
+    }
+
+    // Revoke any previous preview URLs to free memory
+    selectedGalleryFiles.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+
+    const mapped = rawFiles.map((file) => ({
+      file,
+      previewUrl: URL.createObjectURL(file),
+      type: (file.type.startsWith("video/") ? "video" : "image") as "image" | "video",
+    }));
+
+    setSelectedGalleryFiles(mapped);
+  };
+
+  const handleRemoveSelectedGalleryFile = (index: number) => {
+    setSelectedGalleryFiles((prev) => {
+      const removed = prev[index];
+      if (removed) URL.revokeObjectURL(removed.previewUrl);
+      const next = prev.filter((_, i) => i !== index);
+      if (next.length === 0 && galleryFileInputRef.current) {
+        galleryFileInputRef.current.value = "";
+      }
+      return next;
+    });
+  };
+
+  const handleClearSelectedGalleryFiles = () => {
+    selectedGalleryFiles.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+    setSelectedGalleryFiles([]);
+    if (galleryFileInputRef.current) galleryFileInputRef.current.value = "";
+  };
+
+  const handleUploadAndAddBatchGallery = async () => {
+    if (selectedGalleryFiles.length === 0) {
+      return alert("Please select at least one photo or video to upload.");
+    }
+
+    setUploading(true);
+    setUploadProgress({ current: 0, total: selectedGalleryFiles.length });
+
+    const newItems: any[] = [];
+    const failedNames: string[] = [];
+
+    for (let i = 0; i < selectedGalleryFiles.length; i++) {
+      const item = selectedGalleryFiles[i];
+      setUploadProgress({
+        current: i + 1,
+        total: selectedGalleryFiles.length,
+        currentFileName: item.file.name,
+      });
+
+      try {
+        const formData = new FormData();
+        formData.append("file", item.file);
+
+        const res = await adminPost("/api/admin/upload", { method: "POST", body: formData });
+        const data = await res.json();
+
+        if (res.ok && data.success && data.url) {
+          const baseTitle = newGallery.title.trim() || "Salon Highlight";
+          const itemTitle =
+            selectedGalleryFiles.length > 1 && newGallery.title.trim()
+              ? `${baseTitle} (${i + 1})`
+              : baseTitle;
+
+          newItems.push({
+            id: `gal-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+            title: itemTitle,
+            category: newGallery.category || "General",
+            image: data.url,
+            type: item.type,
+            show_on_home: newGallery.show_on_home !== false,
+          });
+        } else {
+          failedNames.push(item.file.name);
+        }
+      } catch (err) {
+        failedNames.push(item.file.name);
+      }
+    }
+
+    // Clean up preview object URLs
+    selectedGalleryFiles.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+    setSelectedGalleryFiles([]);
+    if (galleryFileInputRef.current) galleryFileInputRef.current.value = "";
+    setUploading(false);
+    setUploadProgress(null);
+
+    if (newItems.length > 0) {
+      const updatedGallery = [...gallery, ...newItems];
+      await handleSaveGallery(updatedGallery);
+      setNewGallery((prev) => ({ ...prev, title: "" }));
+
+      if (failedNames.length === 0) {
+        showToast(
+          `Successfully uploaded & added ${newItems.length} item${newItems.length > 1 ? "s" : ""} to Gallery!`
+        );
+      } else {
+        alert(
+          `Uploaded ${newItems.length} item(s) successfully.\n${failedNames.length} file(s) failed: ${failedNames.join(", ")}`
+        );
+      }
+    } else {
+      alert("Failed to upload files. Please check file sizes (under 100MB) and your network connection.");
+    }
   };
 
   const handleDeleteGallery = (id: string) => {
@@ -974,24 +1091,36 @@ export default function AdminPage() {
 
             <div className="admin-card">
               <div className="admin-card-header">
-                <h3 className="admin-card-title">Add Image / Video to Gallery</h3>
+                <div>
+                  <h3 className="admin-card-title">Add Photos & Videos to Gallery</h3>
+                  <p style={{ fontSize: 12, color: "#a89f91", margin: "4px 0 0" }}>
+                    Upload up to 10 photos or videos at once. Preview before uploading.
+                  </p>
+                </div>
               </div>
+
               <div className="admin-grid-3">
                 <div className="admin-form-group">
-                  <label>Image Title / Caption</label>
+                  <label>Title / Caption (Optional)</label>
                   <input
                     type="text"
                     className="admin-input"
                     placeholder="e.g. Bridal Transformation"
                     value={newGallery.title}
+                    disabled={uploading}
                     onChange={(e) => setNewGallery({ ...newGallery, title: e.target.value })}
                   />
+                  <span style={{ fontSize: 11, color: "#a89f91", display: "block", marginTop: 4 }}>
+                    If multiple files, numbered tags (1, 2...) are added automatically.
+                  </span>
                 </div>
+
                 <div className="admin-form-group">
                   <label>Category Filter Tag</label>
                   <select
                     className="admin-select"
                     value={newGallery.category}
+                    disabled={uploading}
                     onChange={(e) => setNewGallery({ ...newGallery, category: e.target.value })}
                   >
                     {allGalleryCategories.map((cat) => (
@@ -999,48 +1128,185 @@ export default function AdminPage() {
                     ))}
                   </select>
                 </div>
+
                 <div className="admin-form-group">
-                  <label>Upload Image or Video File</label>
+                  <label>Choose Photos or Videos</label>
                   <input
+                    ref={galleryFileInputRef}
                     type="file"
+                    multiple
                     accept="image/*,video/*"
                     className="admin-input"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (!file) return;
-                      const fileType = file.type.startsWith("video/") ? "video" : "image";
-                      setNewGallery((prev) => ({ ...prev, type: fileType }));
-                      handleFileUpload(e, (url) => setNewGallery((prev) => ({ ...prev, image: url, type: fileType })));
-                    }}
+                    disabled={uploading}
+                    onChange={handleGalleryFilesSelected}
                   />
-                  {uploading && <p style={{ fontSize: 11, color: "#c9956a" }}>Uploading...</p>}
+                  <span style={{ fontSize: 11, color: "#c9956a", display: "block", marginTop: 4 }}>
+                    ✦ Max 10 files at once (images or videos)
+                  </span>
                 </div>
               </div>
-              {newGallery.image && (
-                <div style={{ marginBottom: 16 }}>
-                  {newGallery.type === "video" ? (
-                    <video
-                      src={newGallery.image}
-                      controls
-                      style={{ height: 100, borderRadius: 6, border: "1px solid #c9956a", display: "block" }}
-                    />
-                  ) : (
-                    <img src={newGallery.image} alt="Preview" style={{ height: 100, borderRadius: 6, border: "1px solid #c9956a" }} />
-                  )}
+
+              {/* Selected Files Preview Grid */}
+              {selectedGalleryFiles.length > 0 && (
+                <div style={{ marginTop: 8, marginBottom: 18 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                    <span style={{ fontSize: 13, color: "#f5f0e8", fontWeight: 600 }}>
+                      Selected Files ({selectedGalleryFiles.length} of {MAX_BATCH_UPLOAD})
+                    </span>
+                    {!uploading && (
+                      <button
+                        type="button"
+                        onClick={handleClearSelectedGalleryFiles}
+                        className="admin-btn admin-btn-outline"
+                        style={{ padding: "3px 10px", fontSize: 11 }}
+                      >
+                        Clear All
+                      </button>
+                    )}
+                  </div>
+
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))",
+                    gap: 12,
+                    padding: 12,
+                    background: "rgba(255, 255, 255, 0.02)",
+                    borderRadius: 8,
+                    border: "1px dashed rgba(255, 102, 179, 0.25)"
+                  }}>
+                    {selectedGalleryFiles.map((item, idx) => (
+                      <div
+                        key={idx}
+                        style={{
+                          position: "relative",
+                          borderRadius: 6,
+                          overflow: "hidden",
+                          border: "1px solid rgba(255, 102, 179, 0.3)",
+                          background: "#141210",
+                          aspectRatio: "1",
+                        }}
+                      >
+                        {item.type === "video" ? (
+                          <video
+                            src={item.previewUrl}
+                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          />
+                        ) : (
+                          <img
+                            src={item.previewUrl}
+                            alt={item.file.name}
+                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          />
+                        )}
+
+                        {!uploading && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveSelectedGalleryFile(idx)}
+                            style={{
+                              position: "absolute",
+                              top: 4,
+                              right: 4,
+                              background: "rgba(0, 0, 0, 0.75)",
+                              color: "#ff6b6b",
+                              border: "none",
+                              borderRadius: "50%",
+                              width: 22,
+                              height: 22,
+                              cursor: "pointer",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              fontSize: 11,
+                              fontWeight: "bold",
+                            }}
+                            title="Remove file"
+                          >
+                            ✕
+                          </button>
+                        )}
+
+                        <div style={{
+                          position: "absolute",
+                          bottom: 0,
+                          left: 0,
+                          right: 0,
+                          padding: "2px 4px",
+                          background: "rgba(0, 0, 0, 0.75)",
+                          fontSize: 10,
+                          color: "#f5f0e8",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap"
+                        }}>
+                          {item.type === "video" ? "🎥 " : "📷 "}
+                          {item.file.name}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
-              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 12 }}>
+
+              {/* Upload Progress Bar */}
+              {uploadProgress && (
+                <div style={{
+                  margin: "16px 0",
+                  padding: "14px 18px",
+                  background: "rgba(255, 102, 179, 0.08)",
+                  border: "1px solid rgba(255, 102, 179, 0.3)",
+                  borderRadius: 8
+                }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#f5f0e8", marginBottom: 6 }}>
+                    <span>
+                      Uploading {uploadProgress.current} of {uploadProgress.total}
+                      {uploadProgress.currentFileName ? ` (${uploadProgress.currentFileName})` : ""}...
+                    </span>
+                    <strong style={{ color: "#ff99cc" }}>
+                      {Math.round((uploadProgress.current / uploadProgress.total) * 100)}%
+                    </strong>
+                  </div>
+                  <div style={{ height: 6, background: "rgba(255, 255, 255, 0.1)", borderRadius: 3, overflow: "hidden" }}>
+                    <div style={{
+                      height: "100%",
+                      width: `${(uploadProgress.current / uploadProgress.total) * 100}%`,
+                      background: "linear-gradient(90deg, #ff66b3, #c9956a)",
+                      transition: "width 0.3s ease"
+                    }} />
+                  </div>
+                  <span style={{ fontSize: 11, color: "#a89f91", marginTop: 6, display: "block" }}>
+                    Please wait while your files are uploaded and optimized.
+                  </span>
+                </div>
+              )}
+
+              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 14 }}>
                 <label className="admin-home-toggle-label">
                   <input
                     type="checkbox"
                     checked={newGallery.show_on_home}
+                    disabled={uploading}
                     onChange={(e) => setNewGallery({ ...newGallery, show_on_home: e.target.checked })}
                   />
                   <span>🏠 Show on Home Page</span>
                 </label>
               </div>
-              <button onClick={handleAddGallery} className="admin-btn admin-btn-primary">
-                + Add to Gallery
+
+              <button
+                type="button"
+                onClick={handleUploadAndAddBatchGallery}
+                disabled={uploading || selectedGalleryFiles.length === 0}
+                className="admin-btn admin-btn-primary"
+                style={{
+                  opacity: uploading || selectedGalleryFiles.length === 0 ? 0.6 : 1,
+                  cursor: uploading || selectedGalleryFiles.length === 0 ? "not-allowed" : "pointer"
+                }}
+              >
+                {uploading
+                  ? `⏳ Uploading (${uploadProgress ? `${uploadProgress.current}/${uploadProgress.total}` : "..."})`
+                  : selectedGalleryFiles.length > 0
+                  ? `⬆ Upload & Add ${selectedGalleryFiles.length} Item${selectedGalleryFiles.length > 1 ? "s" : ""} to Gallery`
+                  : "+ Select Photos / Videos to Upload"}
               </button>
             </div>
 

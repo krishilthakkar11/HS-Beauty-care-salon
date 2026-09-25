@@ -7,7 +7,7 @@
 }
 
 .admin-header {
-  border-bottom: 1px solid rgba(201, 149, 106, 0.15);
+  border-bottom: 1px solid rgba(255, 102, 179, 0.15);
   background: #110e0c;
   padding: 16px 4vw;
   display: flex;
@@ -27,7 +27,7 @@
 .admin-brand h1 {
   font-family: var(--font-display, serif);
   font-size: 20px;
-  color: #c9956a;
+  color: #ff66b3;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   margin: 0;
@@ -36,12 +36,12 @@
 .admin-badge {
   font-size: 10px;
   letter-spacing: 0.2em;
-  background: rgba(201, 149, 106, 0.15);
-  color: #e5b98a;
+  background: rgba(255, 102, 179, 0.15);
+  color: #ff99cc;
   padding: 3px 8px;
   border-radius: 4px;
   text-transform: uppercase;
-  border: 1px solid rgba(201, 149, 106, 0.3);
+  border: 1px solid rgba(255, 102, 179, 0.3);
 }
 
 .admin-nav-tabs {
@@ -70,16 +70,16 @@
 }
 
 .admin-tab-btn:hover {
-  background: rgba(201, 149, 106, 0.08);
+  background: rgba(255, 102, 179, 0.08);
   color: #f5f0e8;
-  border-color: rgba(201, 149, 106, 0.3);
+  border-color: rgba(255, 102, 179, 0.3);
 }
 
 .admin-tab-btn.active {
-  background: #c9956a;
+  background: #ff66b3;
   color: #0a0908;
   font-weight: 600;
-  border-color: #c9956a;
+  border-color: #ff66b3;
 }
 
 .admin-container {
@@ -91,7 +91,7 @@
 /* Card / Box */
 .admin-card {
   background: #14110e;
-  border: 1px solid rgba(201, 149, 106, 0.12);
+  border: 1px solid rgba(255, 102, 179, 0.12);
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 24px;
@@ -153,7 +153,7 @@
   width: 100%;
   padding: 10px 14px;
   background: #0a0908;
-  border: 1px solid rgba(201, 149, 106, 0.2);
+  border: 1px solid rgba(255, 102, 179, 0.2);
   border-radius: 6px;
   color: #f5f0e8;
   font-size: 14px;
@@ -163,8 +163,8 @@
 
 .admin-input:focus, .admin-textarea:focus, .admin-select:focus {
   outline: none;
-  border-color: #c9956a;
-  box-shadow: 0 0 0 2px rgba(201, 149, 106, 0.15);
+  border-color: #ff66b3;
+  box-shadow: 0 0 0 2px rgba(255, 102, 179, 0.15);
 }
 
 .admin-textarea {
@@ -188,22 +188,22 @@
 }
 
 .admin-btn-primary {
-  background: #c9956a;
+  background: #ff66b3;
   color: #0a0908;
 }
 
 .admin-btn-primary:hover {
-  background: #e5b98a;
+  background: #ff99cc;
 }
 
 .admin-btn-outline {
   background: transparent;
-  border: 1px solid rgba(201, 149, 106, 0.4);
-  color: #c9956a;
+  border: 1px solid rgba(255, 102, 179, 0.4);
+  color: #ff66b3;
 }
 
 .admin-btn-outline:hover {
-  background: rgba(201, 149, 106, 0.1);
+  background: rgba(255, 102, 179, 0.1);
 }
 
 .admin-btn-danger {
@@ -231,7 +231,7 @@
 }
 
 .admin-item-row:hover {
-  border-color: rgba(201, 149, 106, 0.3);
+  border-color: rgba(255, 102, 179, 0.3);
 }
 
 .admin-item-info h4 {
@@ -256,15 +256,15 @@
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 4px;
-  background: rgba(201, 149, 106, 0.12);
-  color: #e5b98a;
-  border: 1px solid rgba(201, 149, 106, 0.25);
+  background: rgba(255, 102, 179, 0.12);
+  color: #ff99cc;
+  border: 1px solid rgba(255, 102, 179, 0.25);
 }
 
 .admin-price {
   font-family: var(--font-display, serif);
   font-size: 16px;
-  color: #c9956a;
+  color: #ff66b3;
   font-weight: 600;
 }
 
@@ -305,7 +305,7 @@
   width: 100%;
   max-width: 400px;
   background: #14110e;
-  border: 1px solid rgba(201, 149, 106, 0.3);
+  border: 1px solid rgba(255, 102, 179, 0.3);
   border-radius: 16px;
   padding: 36px;
   text-align: center;
@@ -315,7 +315,7 @@
 .admin-login-card h2 {
   font-family: var(--font-display, serif);
   font-size: 24px;
-  color: #c9956a;
+  color: #ff66b3;
   margin: 0 0 8px;
   letter-spacing: 0.1em;
 }
@@ -331,7 +331,7 @@
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background: #c9956a;
+  background: #ff66b3;
   color: #0a0908;
   font-weight: 600;
   padding: 12px 24px;
@@ -366,7 +366,7 @@
 
 .crop-modal {
   background: #1a1714;
-  border: 1px solid rgba(201, 149, 106, 0.3);
+  border: 1px solid rgba(255, 102, 179, 0.3);
   border-radius: 12px;
   width: 90vw;
   max-width: 700px;
@@ -382,13 +382,13 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  border-bottom: 1px solid rgba(201, 149, 106, 0.15);
+  border-bottom: 1px solid rgba(255, 102, 179, 0.15);
 }
 
 .crop-modal-header h3 {
   margin: 0;
   font-size: 16px;
-  color: #c9956a;
+  color: #ff66b3;
   letter-spacing: 0.05em;
 }
 
@@ -404,7 +404,7 @@
 }
 
 .crop-modal-close:hover {
-  background: rgba(201, 149, 106, 0.15);
+  background: rgba(255, 102, 179, 0.15);
   color: #f5f0e8;
 }
 
@@ -428,7 +428,7 @@
   gap: 12px;
   justify-content: flex-end;
   padding: 16px 20px;
-  border-top: 1px solid rgba(201, 149, 106, 0.15);
+  border-top: 1px solid rgba(255, 102, 179, 0.15);
 }
 
 /* ── Category Chips ── */
@@ -447,9 +447,9 @@
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 12px;
-  background: rgba(201, 149, 106, 0.12);
-  color: #e5b98a;
-  border: 1px solid rgba(201, 149, 106, 0.25);
+  background: rgba(255, 102, 179, 0.12);
+  color: #ff99cc;
+  border: 1px solid rgba(255, 102, 179, 0.25);
   letter-spacing: 0.02em;
 }
 
@@ -479,22 +479,22 @@
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 12px;
-  background: rgba(201, 149, 106, 0.08);
-  border: 1px dashed rgba(201, 149, 106, 0.3);
+  background: rgba(255, 102, 179, 0.08);
+  border: 1px dashed rgba(255, 102, 179, 0.3);
   color: #f5f0e8;
   outline: none;
   transition: border-color 0.2s;
 }
 
 .category-add-inline input:focus {
-  border-color: #c9956a;
+  border-color: #ff66b3;
 }
 
 .category-add-inline button {
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 12px;
-  background: #c9956a;
+  background: #ff66b3;
   color: #0a0908;
   border: none;
   cursor: pointer;
@@ -513,9 +513,9 @@
   align-items: flex-start;
   margin-bottom: 20px;
   padding: 16px;
-  background: rgba(201, 149, 106, 0.05);
+  background: rgba(255, 102, 179, 0.05);
   border-radius: 10px;
-  border: 1px solid rgba(201, 149, 106, 0.1);
+  border: 1px solid rgba(255, 102, 179, 0.1);
 }
 
 .founder-image-preview {
@@ -523,8 +523,8 @@
   height: 140px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid #c9956a;
-  box-shadow: 0 0 20px rgba(201, 149, 106, 0.25);
+  border: 3px solid #ff66b3;
+  box-shadow: 0 0 20px rgba(255, 102, 179, 0.25);
   flex-shrink: 0;
   position: relative;
   background: #0a0908;
@@ -546,7 +546,7 @@
 .founder-image-actions h4 {
   margin: 0 0 4px;
   font-size: 14px;
-  color: #c9956a;
+  color: #ff66b3;
 }
 
 .founder-image-actions p {
@@ -574,17 +574,17 @@
 }
 
 .admin-home-toggle:hover {
-  border-color: rgba(201, 149, 106, 0.4);
-  background: rgba(201, 149, 106, 0.08);
+  border-color: rgba(255, 102, 179, 0.4);
+  background: rgba(255, 102, 179, 0.08);
   opacity: 0.7;
 }
 
 .admin-home-toggle.active {
   opacity: 1;
   filter: none;
-  border-color: rgba(201, 149, 106, 0.5);
-  background: rgba(201, 149, 106, 0.15);
-  box-shadow: 0 0 8px rgba(201, 149, 106, 0.2);
+  border-color: rgba(255, 102, 179, 0.5);
+  background: rgba(255, 102, 179, 0.15);
+  box-shadow: 0 0 8px rgba(255, 102, 179, 0.2);
 }
 
 .admin-home-toggle-label {
@@ -593,12 +593,12 @@
   gap: 8px;
   cursor: pointer;
   font-size: 13px;
-  color: #e5b98a;
+  color: #ff99cc;
   user-select: none;
 }
 
 .admin-home-toggle-label input[type="checkbox"] {
-  accent-color: #c9956a;
+  accent-color: #ff66b3;
   width: 16px;
   height: 16px;
   cursor: pointer;
@@ -622,7 +622,7 @@
 
 .admin-drag-handle:hover {
   opacity: 1;
-  color: #c9956a;
+  color: #ff66b3;
 }
 
 .admin-draggable {
@@ -632,11 +632,11 @@
 
 .admin-draggable.dragging {
   opacity: 0.4;
-  border-color: rgba(201, 149, 106, 0.4);
-  background: rgba(201, 149, 106, 0.05);
+  border-color: rgba(255, 102, 179, 0.4);
+  background: rgba(255, 102, 179, 0.05);
 }
 
 .admin-draggable.drag-over {
-  border-top: 2px solid #c9956a;
+  border-top: 2px solid #ff66b3;
   margin-top: -1px;
 }
