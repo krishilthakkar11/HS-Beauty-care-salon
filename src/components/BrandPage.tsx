@@ -52,35 +52,6 @@ export default function BrandPage() {
   const [activeServiceCat, setActiveServiceCat] = useState("All");
   const [activeGalleryCat, setActiveGalleryCat] = useState("All");
 
-  // Carousel Scroll Tracking States
-  const [servicesScroll, setServicesScroll] = useState({ progress: 0, hasScrolled: false });
-  const [bridalScroll, setBridalScroll] = useState({ progress: 0, hasScrolled: false });
-  const [galleryScroll, setGalleryScroll] = useState({ progress: 0, hasScrolled: false });
-
-  const handleTrackScroll = (
-    e: React.UIEvent<HTMLDivElement>,
-    setter: React.Dispatch<React.SetStateAction<{ progress: number; hasScrolled: boolean }>>
-  ) => {
-    const el = e.currentTarget;
-    const max = el.scrollWidth - el.clientWidth;
-    const pct = max > 0 ? (el.scrollLeft / max) * 100 : 0;
-    setter({ progress: pct, hasScrolled: el.scrollLeft > 25 });
-  };
-
-  useEffect(() => {
-    if (servicesTrackRef.current) {
-      servicesTrackRef.current.scrollLeft = 0;
-      setServicesScroll({ progress: 0, hasScrolled: false });
-    }
-  }, [activeServiceCat]);
-
-  useEffect(() => {
-    if (galleryTrackRef.current) {
-      galleryTrackRef.current.scrollLeft = 0;
-      setGalleryScroll({ progress: 0, hasScrolled: false });
-    }
-  }, [activeGalleryCat]);
-
   // Fetch updated CMS data on client load
   useEffect(() => {
     const fetchCmsData = async () => {
@@ -257,10 +228,7 @@ export default function BrandPage() {
 
         {/* Horizontal Services Track */}
         <div className="gallery-carousel-wrap" data-reveal data-delay="2">
-          {/* Edge fade gradient mask */}
-          <div className={`carousel-fade-edge ${servicesScroll.progress > 85 ? "faded" : ""}`} />
-
-          {/* Previous Arrow (Desktop) */}
+          {/* Previous Arrow */}
           <button
             className="gallery-nav-btn prev"
             onClick={() => scrollServices("left")}
@@ -269,11 +237,7 @@ export default function BrandPage() {
             ←
           </button>
 
-          <div
-            className="services-horizontal-track"
-            ref={servicesTrackRef}
-            onScroll={(e) => handleTrackScroll(e, setServicesScroll)}
-          >
+          <div className="services-horizontal-track" ref={servicesTrackRef}>
             {filteredServices.map((srv, idx) => (
               <div key={srv.id || idx} className="service-card">
                 <div>
@@ -298,7 +262,7 @@ export default function BrandPage() {
             ))}
           </div>
 
-          {/* Next Arrow (Desktop) */}
+          {/* Next Arrow */}
           <button
             className="gallery-nav-btn next"
             onClick={() => scrollServices("right")}
@@ -306,39 +270,6 @@ export default function BrandPage() {
           >
             →
           </button>
-
-          {/* Interactive Carousel Progress & Controls Bar */}
-          <div className="carousel-ux-indicator-wrap">
-            <div className="carousel-progress-bar">
-              <div
-                className="carousel-progress-thumb"
-                style={{ width: `${Math.max(16, Math.min(100, servicesScroll.progress || 16))}%` }}
-              />
-            </div>
-            <div className="carousel-ux-actions">
-              <button
-                type="button"
-                className="carousel-touch-btn"
-                onClick={() => scrollServices("left")}
-                aria-label="Previous service"
-              >
-                ←
-              </button>
-              <div className={`carousel-swipe-indicator-cue ${servicesScroll.hasScrolled ? "faded" : ""}`}>
-                <span className="cue-dot"></span>
-                <span className="cue-dot"></span>
-                <span className="cue-dot"></span>
-              </div>
-              <button
-                type="button"
-                className="carousel-touch-btn"
-                onClick={() => scrollServices("right")}
-                aria-label="Next service"
-              >
-                →
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* View All Services Button */}
@@ -367,10 +298,7 @@ export default function BrandPage() {
 
         {/* Horizontal Bridal Packages Track */}
         <div className="gallery-carousel-wrap" data-reveal data-delay="2">
-          {/* Edge fade gradient mask */}
-          <div className={`carousel-fade-edge ${bridalScroll.progress > 85 ? "faded" : ""}`} />
-
-          {/* Previous Arrow (Desktop) */}
+          {/* Previous Arrow */}
           <button
             className="gallery-nav-btn prev"
             onClick={() => scrollBridal("left")}
@@ -379,11 +307,7 @@ export default function BrandPage() {
             ←
           </button>
 
-          <div
-            className="bridal-horizontal-track"
-            ref={bridalTrackRef}
-            onScroll={(e) => handleTrackScroll(e, setBridalScroll)}
-          >
+          <div className="bridal-horizontal-track" ref={bridalTrackRef}>
             {bridal.map((pkg, idx) => (
               <div
                 key={pkg.id || idx}
@@ -421,7 +345,7 @@ export default function BrandPage() {
             ))}
           </div>
 
-          {/* Next Arrow (Desktop) */}
+          {/* Next Arrow */}
           <button
             className="gallery-nav-btn next"
             onClick={() => scrollBridal("right")}
@@ -429,39 +353,6 @@ export default function BrandPage() {
           >
             →
           </button>
-
-          {/* Interactive Carousel Progress & Controls Bar */}
-          <div className="carousel-ux-indicator-wrap">
-            <div className="carousel-progress-bar">
-              <div
-                className="carousel-progress-thumb"
-                style={{ width: `${Math.max(16, Math.min(100, bridalScroll.progress || 16))}%` }}
-              />
-            </div>
-            <div className="carousel-ux-actions">
-              <button
-                type="button"
-                className="carousel-touch-btn"
-                onClick={() => scrollBridal("left")}
-                aria-label="Previous package"
-              >
-                ←
-              </button>
-              <div className={`carousel-swipe-indicator-cue ${bridalScroll.hasScrolled ? "faded" : ""}`}>
-                <span className="cue-dot"></span>
-                <span className="cue-dot"></span>
-                <span className="cue-dot"></span>
-              </div>
-              <button
-                type="button"
-                className="carousel-touch-btn"
-                onClick={() => scrollBridal("right")}
-                aria-label="Next package"
-              >
-                →
-              </button>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -490,10 +381,7 @@ export default function BrandPage() {
 
         {/* Horizontal Carousel Track */}
         <div className="gallery-carousel-wrap" data-reveal data-delay="2">
-          {/* Edge fade gradient mask */}
-          <div className={`carousel-fade-edge ${galleryScroll.progress > 85 ? "faded" : ""}`} />
-
-          {/* Previous Arrow (Desktop) */}
+          {/* Previous Arrow */}
           <button
             className="gallery-nav-btn prev"
             onClick={() => scrollGallery("left")}
@@ -503,11 +391,7 @@ export default function BrandPage() {
           </button>
 
           {/* Horizontal Track */}
-          <div
-            className="gallery-horizontal-track"
-            ref={galleryTrackRef}
-            onScroll={(e) => handleTrackScroll(e, setGalleryScroll)}
-          >
+          <div className="gallery-horizontal-track" ref={galleryTrackRef}>
             {filteredGallery.map((item, idx) => {
               const isVideo = item.type === "video" || item.image?.match(/\.(mp4|webm|ogg|mov)$/i);
 
@@ -541,7 +425,7 @@ export default function BrandPage() {
             })}
           </div>
 
-          {/* Next Arrow (Desktop) */}
+          {/* Next Arrow */}
           <button
             className="gallery-nav-btn next"
             onClick={() => scrollGallery("right")}
@@ -549,39 +433,6 @@ export default function BrandPage() {
           >
             →
           </button>
-
-          {/* Interactive Carousel Progress & Controls Bar */}
-          <div className="carousel-ux-indicator-wrap">
-            <div className="carousel-progress-bar">
-              <div
-                className="carousel-progress-thumb"
-                style={{ width: `${Math.max(16, Math.min(100, galleryScroll.progress || 16))}%` }}
-              />
-            </div>
-            <div className="carousel-ux-actions">
-              <button
-                type="button"
-                className="carousel-touch-btn"
-                onClick={() => scrollGallery("left")}
-                aria-label="Previous image"
-              >
-                ←
-              </button>
-              <div className={`carousel-swipe-indicator-cue ${galleryScroll.hasScrolled ? "faded" : ""}`}>
-                <span className="cue-dot"></span>
-                <span className="cue-dot"></span>
-                <span className="cue-dot"></span>
-              </div>
-              <button
-                type="button"
-                className="carousel-touch-btn"
-                onClick={() => scrollGallery("right")}
-                aria-label="Next image"
-              >
-                →
-              </button>
-            </div>
-          </div>
         </div>
 
         {/* View All Button linking to dedicated /gallery page */}
