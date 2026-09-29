@@ -259,12 +259,10 @@ export default function BrandPage() {
               return (
                 <div key={srv.id || idx} className="service-card">
                   <div>
-                    <div className="service-card-header">
-                      <h3>{srv.name}</h3>
-                      <div className="service-price-col">
-                        <span className="service-price-prefix">{prefix || "\u00A0"}</span>
-                        <span className="service-price-val">{value}</span>
-                      </div>
+                    <h3 className="service-title">{srv.name}</h3>
+                    <div className="service-price-row">
+                      {prefix && <span className="service-price-prefix">{prefix}</span>}
+                      <span className="service-price-val">{value}</span>
                     </div>
                     <p className="service-desc">{srv.description}</p>
                   </div>
