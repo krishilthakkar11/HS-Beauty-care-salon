@@ -1,21 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function BrandNav() {
-  useEffect(() => {
-    const nav = document.getElementById("brandnav");
-    if (!nav) return;
+  const [scrolled, setScrolled] = useState(false);
 
+  useEffect(() => {
     const onScroll = () => {
-      nav.classList.toggle("scrolled", window.scrollY > 40);
+      setScrolled(window.scrollY > 30);
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <nav id="brandnav">
+    <nav id="brandnav" className={scrolled ? "scrolled" : "transparent-nav"}>
       <a href="#hero" className="mark" style={{ textDecoration: "none" }}>HS Beauty Care</a>
       <div className="links">
         <a href="#about">About</a>

@@ -11,6 +11,22 @@ import initialReviews from "@/data/reviews.json";
 import initialFounder from "@/data/founder.json";
 import initialSettings from "@/data/settings.json";
 
+function parseServicePrice(rawPrice: string = "") {
+  if (!rawPrice) return { prefix: "", value: "" };
+  const trimmed = rawPrice.trim();
+  const match = trimmed.match(/^(starting\s+from|starts?\s+from|starting|from)\s*(.*)$/i);
+  if (match) {
+    return {
+      prefix: match[1].toUpperCase(),
+      value: match[2].trim() || match[1],
+    };
+  }
+  return {
+    prefix: "",
+    value: trimmed,
+  };
+}
+
 export default function BrandPage() {
   const revealRef = useRef<HTMLDivElement>(null);
 
@@ -238,28 +254,34 @@ export default function BrandPage() {
           </button>
 
           <div className="services-horizontal-track" ref={servicesTrackRef}>
-            {filteredServices.map((srv, idx) => (
-              <div key={srv.id || idx} className="service-card">
-                <div>
-                  <div className="service-card-header">
-                    <h3>{srv.name}</h3>
-                    <span className="service-price">{srv.price}</span>
+            {filteredServices.map((srv, idx) => {
+              const { prefix, value } = parseServicePrice(srv.price);
+              return (
+                <div key={srv.id || idx} className="service-card">
+                  <div>
+                    <div className="service-card-header">
+                      <h3>{srv.name}</h3>
+                      <div className="service-price-col">
+                        <span className="service-price-prefix">{prefix || "\u00A0"}</span>
+                        <span className="service-price-val">{value}</span>
+                      </div>
+                    </div>
+                    <p className="service-desc">{srv.description}</p>
                   </div>
-                  <p className="service-desc">{srv.description}</p>
+                  <div className="service-footer">
+                    <span className="service-duration">{srv.duration || "Bespoke"}</span>
+                    <a
+                      href={waLink(`Hi, I would like to book an appointment for: ${srv.name} (${srv.price})`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="service-book-link"
+                    >
+                      Book Session →
+                    </a>
+                  </div>
                 </div>
-                <div className="service-footer">
-                  <span className="service-duration">{srv.duration || "Bespoke"}</span>
-                  <a
-                    href={waLink(`Hi, I would like to book an appointment for: ${srv.name} (${srv.price})`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="service-book-link"
-                  >
-                    Book Session →
-                  </a>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Next Arrow */}

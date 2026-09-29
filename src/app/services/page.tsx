@@ -4,6 +4,22 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import initialSettings from "@/data/settings.json";
 
+function parseServicePrice(rawPrice: string = "") {
+  if (!rawPrice) return { prefix: "", value: "" };
+  const trimmed = rawPrice.trim();
+  const match = trimmed.match(/^(starting\s+from|starts?\s+from|starting|from)\s*(.*)$/i);
+  if (match) {
+    return {
+      prefix: match[1].toUpperCase(),
+      value: match[2].trim() || match[1],
+    };
+  }
+  return {
+    prefix: "",
+    value: trimmed,
+  };
+}
+
 export default function ServicesPage() {
   const [services, setServices] = useState<any[]>([]);
   const [settings, setSettings] = useState<any>(initialSettings);
@@ -103,16 +119,21 @@ export default function ServicesPage() {
             <p style={{ fontSize: 16 }}>No services found in this category.</p>
           </div>
         ) : (
-          filteredServices.map((srv, idx) => (
-            <div key={srv.id || idx} className="services-page-card">
-              <div>
-                <span className="service-category-tag">{srv.category || "Treatment"}</span>
-                <div className="service-card-header">
-                  <h3>{srv.name}</h3>
-                  <span className="service-price">{srv.price}</span>
+          filteredServices.map((srv, idx) => {
+            const { prefix, value } = parseServicePrice(srv.price);
+            return (
+              <div key={srv.id || idx} className="services-page-card">
+                <div>
+                  <span className="service-category-tag">{srv.category || "Treatment"}</span>
+                  <div className="service-card-header">
+                    <h3>{srv.name}</h3>
+                    <div className="service-price-col">
+                      <span className="service-price-prefix">{prefix || "\u00A0"}</span>
+                      <span className="service-price-val">{value}</span>
+                    </div>
+                  </div>
+                  <p className="service-desc">{srv.description}</p>
                 </div>
-                <p className="service-desc">{srv.description}</p>
-              </div>
               <div className="service-footer">
                 <span className="service-duration">{srv.duration || "Bespoke Time"}</span>
                 <a
@@ -125,8 +146,9 @@ export default function ServicesPage() {
                 </a>
               </div>
             </div>
-          ))
-        )}
+          );
+        })
+      )}
       </main>
 
       {/* ── Booking Band ── */}
