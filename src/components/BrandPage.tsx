@@ -42,6 +42,7 @@ export default function BrandPage() {
   const servicesTrackRef = useRef<HTMLDivElement>(null);
   const bridalTrackRef = useRef<HTMLDivElement>(null);
   const galleryTrackRef = useRef<HTMLDivElement>(null);
+  const reviewsTrackRef = useRef<HTMLDivElement>(null);
 
   const scrollServices = (direction: "left" | "right") => {
     if (servicesTrackRef.current) {
@@ -61,6 +62,13 @@ export default function BrandPage() {
     if (galleryTrackRef.current) {
       const scrollAmount = direction === "left" ? -380 : 380;
       galleryTrackRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
+
+  const scrollReviews = (direction: "left" | "right") => {
+    if (reviewsTrackRef.current) {
+      const scrollAmount = direction === "left" ? -420 : 420;
+      reviewsTrackRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
     }
   };
 
@@ -476,19 +484,42 @@ export default function BrandPage() {
           </h2>
         </div>
 
-        <div className="reviews-grid">
-          {reviews.map((rev, idx) => (
-            <div key={rev.id || idx} className="review-card" data-reveal data-delay={String((idx % 3) + 1)}>
-              <div className="review-stars">
-                {"★".repeat(rev.rating || 5)}
+        {/* Horizontal Reviews Track */}
+        <div className="gallery-carousel-wrap" data-reveal data-delay="1">
+          {/* Previous Arrow */}
+          <button
+            className="gallery-nav-btn prev"
+            onClick={() => scrollReviews("left")}
+            aria-label="Previous review"
+          >
+            ←
+          </button>
+
+          <div className="reviews-horizontal-track" ref={reviewsTrackRef}>
+            {reviews.map((rev, idx) => (
+              <div key={rev.id || idx} className="review-card">
+                <div>
+                  <div className="review-stars">
+                    {"★".repeat(rev.rating || 5)}
+                  </div>
+                  <p className="review-text">&ldquo;{rev.text}&rdquo;</p>
+                </div>
+                <div className="review-author">
+                  <h4>{rev.name}</h4>
+                  <span>{rev.role}</span>
+                </div>
               </div>
-              <p className="review-text">&ldquo;{rev.text}&rdquo;</p>
-              <div className="review-author">
-                <h4>{rev.name}</h4>
-                <span>{rev.role}</span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* Next Arrow */}
+          <button
+            className="gallery-nav-btn next"
+            onClick={() => scrollReviews("right")}
+            aria-label="Next review"
+          >
+            →
+          </button>
         </div>
       </section>
 
