@@ -82,7 +82,7 @@ export default function GalleryPage() {
         </p>
 
         {/* Category Filters */}
-        <div className="cat-filter-wrap" style={{ justifyContent: "center" }}>
+        <div className="cat-filter-wrap">
           {categories.map((cat) => (
             <button
               key={cat}

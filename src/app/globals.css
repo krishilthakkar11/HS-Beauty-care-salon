@@ -540,24 +540,43 @@ body::after {
 /* ── Category Filter Pills ── */
 .cat-filter-wrap {
   display: flex;
-  justify-content: center;
+  align-items: center;
   gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 48px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding: 4px 4vw 14px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cat-filter-wrap::-webkit-scrollbar {
+  display: none;
 }
 
 .cat-pill {
   background: #ffffff;
-  border: 1px solid rgba(217, 70, 128, 0.2);
+  border: 1.5px solid rgba(217, 70, 128, 0.2);
   color: var(--text-dim);
-  padding: 8px 20px;
+  padding: 0 22px;
+  min-height: 44px;
   border-radius: 100px;
   font-size: 11px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
+  font-weight: 600;
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(217, 70, 128, 0.04);
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
 }
 
 .cat-pill:hover,
@@ -566,7 +585,17 @@ body::after {
   color: #ffffff;
   border-color: var(--rose);
   box-shadow: 0 4px 16px rgba(217, 70, 128, 0.25);
-  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .cat-filter-wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+    padding: 0 0 12px;
+    margin-bottom: 48px;
+    gap: 12px;
+  }
 }
 
 /* ── Service Cards Grid & Horizontal Track ── */
@@ -578,8 +607,9 @@ body::after {
 
 .services-horizontal-track {
   display: flex;
-  gap: 24px;
+  gap: 20px;
   overflow-x: auto;
+  align-items: stretch;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding: 12px 10px 24px;
@@ -610,12 +640,14 @@ body::after {
   background: #ffffff;
   border: 1px solid rgba(217, 70, 128, 0.14);
   border-radius: 16px;
-  padding: 32px 28px;
+  padding: clamp(22px, 3.5vw, 32px) clamp(18px, 3vw, 28px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition: all 0.35s ease;
-  flex: 0 0 clamp(300px, 32vw, 380px);
+  flex: 0 0 clamp(280px, 80vw, 380px);
+  min-height: 250px;
+  height: auto;
   scroll-snap-align: start;
   box-shadow: 0 4px 20px rgba(217, 70, 128, 0.05);
 }
@@ -641,6 +673,7 @@ body::after {
   .services-page-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 18px;
+    padding: 0 4vw 60px;
   }
 }
 
@@ -648,7 +681,7 @@ body::after {
   .services-page-grid {
     grid-template-columns: 1fr;
     gap: 16px;
-    padding: 0 4vw 60px;
+    padding: 0 4vw 50px;
   }
 }
 
@@ -656,10 +689,12 @@ body::after {
   background: #ffffff;
   border: 1px solid rgba(217, 70, 128, 0.14);
   border-radius: 16px;
-  padding: 32px 28px;
+  padding: clamp(22px, 3.5vw, 32px) clamp(18px, 3vw, 28px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  height: 100%;
+  min-height: 250px;
   transition: all 0.35s ease;
   position: relative;
   overflow: hidden;
@@ -708,43 +743,53 @@ body::after {
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  min-height: 44px;
 }
 
 .service-card-header h3 {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: clamp(17px, 2.2vw, 20px);
   color: var(--text);
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.25;
+  flex: 1;
 }
 
 .service-price {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: clamp(16px, 1.8vw, 18px);
   color: var(--rose);
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .service-desc {
   font-size: 13px;
   color: var(--text-dim);
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+  flex-grow: 1;
+  min-height: 60px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .service-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 16px;
+  padding-top: 14px;
   border-top: 1px solid rgba(217, 70, 128, 0.1);
+  margin-top: auto;
 }
 
 .service-duration {
   font-size: 11px;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-faint);
   font-weight: 500;
@@ -752,16 +797,24 @@ body::after {
 
 .service-book-link {
   font-size: 11px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--rose);
   text-decoration: none;
   font-weight: 600;
-  transition: color 0.2s;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: rgba(217, 70, 128, 0.06);
+  border: 1px solid rgba(217, 70, 128, 0.15);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
 }
 
 .service-book-link:hover {
-  color: var(--rose-dark);
+  background: var(--rose);
+  color: #ffffff;
+  border-color: var(--rose);
 }
 
 /* ── Bridal Packages & Horizontal Track ── */
@@ -773,8 +826,9 @@ body::after {
 
 .bridal-horizontal-track {
   display: flex;
-  gap: 26px;
+  gap: 24px;
   overflow-x: auto;
+  align-items: stretch;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding: 16px 10px 24px;
@@ -805,13 +859,15 @@ body::after {
   background: linear-gradient(180deg, #ffffff 0%, #fff7fa 100%);
   border: 1px solid rgba(217, 70, 128, 0.18);
   border-radius: 16px;
-  padding: 36px 30px;
+  padding: clamp(24px, 3.5vw, 36px) clamp(20px, 3vw, 30px);
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition: all 0.4s ease;
-  flex: 0 0 clamp(320px, 36vw, 420px);
+  flex: 0 0 clamp(290px, 80vw, 420px);
+  min-height: 420px;
+  height: auto;
   scroll-snap-align: start;
   box-shadow: 0 6px 24px rgba(217, 70, 128, 0.06);
 }
