@@ -279,7 +279,8 @@ export default function AdminPage() {
         handleLogout();
         return;
       }
-      if (!res.ok) return alert("Failed to save services.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return alert(data.error ? `Failed to save services: ${data.error}` : "Failed to save services.");
       setServices(updated);
       showToast("Services saved!");
     } catch (e) {
@@ -322,7 +323,8 @@ export default function AdminPage() {
         handleLogout();
         return;
       }
-      if (!res.ok) return alert("Failed to save bridal packages.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return alert(data.error ? `Failed to save bridal packages: ${data.error}` : "Failed to save bridal packages.");
       setBridal(updated);
       showToast("Bridal packages saved!");
     } catch (e) {
@@ -373,7 +375,8 @@ export default function AdminPage() {
         handleLogout();
         return;
       }
-      if (!res.ok) return alert("Failed to save gallery.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return alert(data.error ? `Failed to save gallery: ${data.error}` : "Failed to save gallery.");
       setGallery(updated);
       showToast("Gallery updated!");
     } catch (e) {
@@ -518,7 +521,8 @@ export default function AdminPage() {
         handleLogout();
         return;
       }
-      if (!res.ok) return alert("Failed to save reviews.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return alert(data.error ? `Failed to save reviews: ${data.error}` : "Failed to save reviews.");
       setReviews(updated);
       showToast("Reviews updated!");
     } catch (e) {
@@ -552,7 +556,8 @@ export default function AdminPage() {
         handleLogout();
         return;
       }
-      if (!res.ok) return alert("Failed to save settings.");
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) return alert(data.error ? `Failed to save settings: ${data.error}` : "Failed to save settings.");
       showToast("Founder bio & salon settings saved!");
     } catch (e) {
       alert("Network error saving settings.");
