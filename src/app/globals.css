@@ -1036,6 +1036,13 @@ body::after {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: 0 4px 20px rgba(217, 70, 128, 0.05);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--rose);
+  box-shadow: 0 12px 32px rgba(217, 70, 128, 0.12);
 }
 
 .review-stars {

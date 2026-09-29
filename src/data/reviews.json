@@ -1,26 +1,58 @@
 [
   {
     "id": "rev-1",
-    "name": "Priya Mehra",
-    "role": "Bridal Client",
+    "name": "Dikshya Rathee",
+    "role": "Regular Client (1.5 Years)",
     "rating": 5,
-    "text": "I walked in nervous and walked out radiant. Hiral and her team treated me like royalty for my wedding day. The makeup lasted all 14 hours without a single smudge!",
-    "date": "2 weeks ago"
+    "text": "HS Beauty is hands down the best salon I’ve ever experienced. I’ve been their regular client for the past 1.5 years, and every single visit has been amazing. Their facials are absolutely the best—my skin always feels refreshed, glowing, and well cared for. From haircuts and hairstyling to makeup, everything is done with so much professionalism and perfection. They really understand what suits you and deliver exactly what you want. Highly recommended! ✨",
+    "date": "Recently"
   },
   {
     "id": "rev-2",
-    "name": "Ananya Sharma",
-    "role": "Keratin & Color Client",
+    "name": "Krisha Parmar",
+    "role": "Salon Client",
     "rating": 5,
-    "text": "The best hair salon experience in the city. The salon interior is breathtaking and the precision with which they do balayage is international level. Highly recommended!",
-    "date": "1 month ago"
+    "text": "Had such a wonderful experience at HS Beauty Care! The service was amazing, everything was done with so much care and perfection, and I absolutely loved the final result! The whole experience was so comfortable and relaxing. The owner is genuinely so sweet, friendly and caring. Thank you HS Beauty Care for making me feel so special and beautiful! Highly recommended!",
+    "date": "Recently"
   },
   {
     "id": "rev-3",
-    "name": "Ritu Patel",
-    "role": "Hydra Facial Client",
+    "name": "Disha Kathekar",
+    "role": "Haircut Client",
     "rating": 5,
-    "text": "HS Beauty Care is a sanctuary of calm. The Hydra facial gave me an instant glow that lasted for weeks. The attention to hygiene and luxury service is unmatched.",
-    "date": "2 months ago"
+    "text": "I got a beautiful haircut by a skilled stylist with a very attentive service and welcoming atmosphere. Best experience!",
+    "date": "Recently"
+  },
+  {
+    "id": "rev-4",
+    "name": "Sakshi Srivastava",
+    "role": "Hairstyling Client",
+    "rating": 5,
+    "text": "Loved the soft, wavy curls—they turned out absolutely beautiful! ✨ As always, every visit here is such a great experience, they never disappoint.",
+    "date": "Recently"
+  },
+  {
+    "id": "rev-5",
+    "name": "Hetvi Thakkar",
+    "role": "Hair & Nail Art Client",
+    "rating": 5,
+    "text": "Their service is amazing, the owner is so sweet, I had my haircut and I loved it so much, also nail art is truly impressive. Overall it's a very good experience, do visit HS Beauty Care.",
+    "date": "Recently"
+  },
+  {
+    "id": "rev-6",
+    "name": "Sanika Thakkar",
+    "role": "Styling Client",
+    "rating": 5,
+    "text": "Love her work and love the look she creates by her styling skills. 100% recommended, so do visit her salon!",
+    "date": "Recently"
+  },
+  {
+    "id": "rev-7",
+    "name": "Tanvi Thakkar",
+    "role": "Salon Client",
+    "rating": 5,
+    "text": "Their work is just amazing and very satisfactory service... Must visit there! 😍",
+    "date": "Recently"
   }
 ]
