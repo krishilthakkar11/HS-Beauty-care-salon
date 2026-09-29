@@ -1169,6 +1169,179 @@ body::after {
   }
 }
 
+/* ── Carousel Entrance Nudge (Visual Physical Affordance) ── */
+.gallery-carousel-wrap.in .services-horizontal-track,
+.gallery-carousel-wrap.in .bridal-horizontal-track,
+.gallery-carousel-wrap.in .gallery-horizontal-track {
+  animation: carouselEntranceNudge 1.3s 0.25s cubic-bezier(0.25, 1, 0.5, 1) 1;
+}
+
+@keyframes carouselEntranceNudge {
+  0% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(-45px);
+  }
+  65% {
+    transform: translateX(10px);
+  }
+  85% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 640px) {
+  @keyframes carouselEntranceNudge {
+    0% {
+      transform: translateX(0);
+    }
+    35% {
+      transform: translateX(-55px);
+    }
+    65% {
+      transform: translateX(12px);
+    }
+    85% {
+      transform: translateX(-4px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* ── Carousel Visual Affordances (Progress Bar, Edge Fade & Touch Controls) ── */
+.carousel-fade-edge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 50px;
+  width: 55px;
+  background: linear-gradient(to right, transparent 0%, var(--bg) 100%);
+  pointer-events: none;
+  z-index: 6;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.carousel-fade-edge.faded {
+  opacity: 0;
+}
+
+.carousel-ux-indicator-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 14px;
+  padding: 0 8px;
+}
+
+.carousel-progress-bar {
+  flex: 1;
+  max-width: 220px;
+  height: 4px;
+  background: rgba(217, 70, 128, 0.12);
+  border-radius: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-progress-thumb {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rose) 0%, #e05b90 100%);
+  border-radius: 100px;
+  transition: width 0.12s ease-out;
+  box-shadow: 0 0 10px rgba(217, 70, 128, 0.3);
+}
+
+.carousel-ux-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carousel-touch-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(217, 70, 128, 0.22);
+  background: #ffffff;
+  color: var(--rose);
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(217, 70, 128, 0.08);
+  transition: all 0.2s ease;
+}
+
+.carousel-touch-btn:hover {
+  background: var(--rose);
+  color: #ffffff;
+  border-color: var(--rose);
+  transform: scale(1.08);
+}
+
+.carousel-touch-btn:active {
+  transform: scale(0.95);
+}
+
+/* Three pulsing micro-dots cue that gently float */
+.carousel-swipe-indicator-cue {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: rgba(217, 70, 128, 0.07);
+  border: 1px solid rgba(217, 70, 128, 0.18);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.carousel-swipe-indicator-cue.faded {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+}
+
+.cue-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rose);
+  opacity: 0.35;
+  animation: dotWave 1.4s infinite ease-in-out;
+}
+
+.cue-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+.cue-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.cue-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dotWave {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+    box-shadow: 0 0 6px rgba(217, 70, 128, 0.6);
+  }
+}
+
 /* ── Dedicated Gallery Page Layout (Responsive: 4-5 on desktop, 2 on mobile) ── */
 .gallery-page-container {
   min-height: 100vh;
