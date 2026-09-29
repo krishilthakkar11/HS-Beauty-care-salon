@@ -652,7 +652,7 @@ export default function AdminPage() {
               <div className="admin-card-header">
                 <h3 className="admin-card-title">Service Categories</h3>
               </div>
-              <p style={{ fontSize: 12, color: "#a89f91", margin: "0 0 12px" }}>
+              <p style={{ fontSize: 12, color: "#6b5665", margin: "0 0 12px" }}>
                 Manage the filter categories for your services. Click ✕ to remove any category.
               </p>
               <div className="category-chips-wrap">
@@ -753,7 +753,7 @@ export default function AdminPage() {
             <div className="admin-card">
               <div className="admin-card-header">
                 <h3 className="admin-card-title">Current Services ({services.length})</h3>
-                <span style={{ fontSize: 11, color: "#a89f91" }}>⠿ Drag to reorder</span>
+                <span style={{ fontSize: 11, color: "#9c8493" }}>⠿ Drag to reorder</span>
               </div>
               {services.map((s, idx) => (
                 <div
@@ -1034,8 +1034,8 @@ export default function AdminPage() {
                           <h4>{b.title}</h4>
                           {b.badge && <span className="admin-tag">{b.badge}</span>}
                         </div>
-                        <p style={{ color: "#c9956a", marginBottom: 6 }}>{b.subtitle}</p>
-                        <ul style={{ margin: "6px 0 0 16px", padding: 0, fontSize: 12, color: "#a89f91" }}>
+                        <p style={{ color: "#d94680", marginBottom: 6 }}>{b.subtitle}</p>
+                        <ul style={{ margin: "6px 0 0 16px", padding: 0, fontSize: 12, color: "#6b5665" }}>
                           {b.features?.map((f: string, i: number) => (
                             <li key={i}>{f}</li>
                           ))}
@@ -1066,7 +1066,7 @@ export default function AdminPage() {
               <div className="admin-card-header">
                 <h3 className="admin-card-title">Gallery Categories</h3>
               </div>
-              <p style={{ fontSize: 12, color: "#a89f91", margin: "0 0 12px" }}>
+              <p style={{ fontSize: 12, color: "#6b5665", margin: "0 0 12px" }}>
                 Manage the filter categories shown on the gallery. Click ✕ to delete any category.
               </p>
               <div className="category-chips-wrap">
@@ -1093,7 +1093,7 @@ export default function AdminPage() {
               <div className="admin-card-header">
                 <div>
                   <h3 className="admin-card-title">Add Photos & Videos to Gallery</h3>
-                  <p style={{ fontSize: 12, color: "#a89f91", margin: "4px 0 0" }}>
+                  <p style={{ fontSize: 12, color: "#6b5665", margin: "4px 0 0" }}>
                     Upload up to 10 photos or videos at once. Preview before uploading.
                   </p>
                 </div>
@@ -1110,7 +1110,7 @@ export default function AdminPage() {
                     disabled={uploading}
                     onChange={(e) => setNewGallery({ ...newGallery, title: e.target.value })}
                   />
-                  <span style={{ fontSize: 11, color: "#a89f91", display: "block", marginTop: 4 }}>
+                  <span style={{ fontSize: 11, color: "#9c8493", display: "block", marginTop: 4 }}>
                     If multiple files, numbered tags (1, 2...) are added automatically.
                   </span>
                 </div>
@@ -1140,7 +1140,7 @@ export default function AdminPage() {
                     disabled={uploading}
                     onChange={handleGalleryFilesSelected}
                   />
-                  <span style={{ fontSize: 11, color: "#c9956a", display: "block", marginTop: 4 }}>
+                  <span style={{ fontSize: 11, color: "#d94680", display: "block", marginTop: 4 }}>
                     ✦ Max 10 files at once (images or videos)
                   </span>
                 </div>
@@ -1150,7 +1150,7 @@ export default function AdminPage() {
               {selectedGalleryFiles.length > 0 && (
                 <div style={{ marginTop: 8, marginBottom: 18 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-                    <span style={{ fontSize: 13, color: "#f5f0e8", fontWeight: 600 }}>
+                    <span style={{ fontSize: 13, color: "#2a1824", fontWeight: 600 }}>
                       Selected Files ({selectedGalleryFiles.length} of {MAX_BATCH_UPLOAD})
                     </span>
                     {!uploading && (
@@ -1170,9 +1170,9 @@ export default function AdminPage() {
                     gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))",
                     gap: 12,
                     padding: 12,
-                    background: "rgba(255, 255, 255, 0.02)",
+                    background: "rgba(217, 70, 128, 0.04)",
                     borderRadius: 8,
-                    border: "1px dashed rgba(255, 102, 179, 0.25)"
+                    border: "1px dashed rgba(217, 70, 128, 0.25)"
                   }}>
                     {selectedGalleryFiles.map((item, idx) => (
                       <div
@@ -1181,8 +1181,8 @@ export default function AdminPage() {
                           position: "relative",
                           borderRadius: 6,
                           overflow: "hidden",
-                          border: "1px solid rgba(255, 102, 179, 0.3)",
-                          background: "#141210",
+                          border: "1px solid rgba(217, 70, 128, 0.25)",
+                          background: "#fff0f5",
                           aspectRatio: "1",
                         }}
                       >
@@ -1232,9 +1232,9 @@ export default function AdminPage() {
                           left: 0,
                           right: 0,
                           padding: "2px 4px",
-                          background: "rgba(0, 0, 0, 0.75)",
+                          background: "rgba(42, 24, 36, 0.8)",
                           fontSize: 10,
-                          color: "#f5f0e8",
+                          color: "#ffffff",
                           overflow: "hidden",
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap"
@@ -1253,28 +1253,28 @@ export default function AdminPage() {
                 <div style={{
                   margin: "16px 0",
                   padding: "14px 18px",
-                  background: "rgba(255, 102, 179, 0.08)",
-                  border: "1px solid rgba(255, 102, 179, 0.3)",
+                  background: "#fdf2f7",
+                  border: "1px solid rgba(217, 70, 128, 0.25)",
                   borderRadius: 8
                 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#f5f0e8", marginBottom: 6 }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, color: "#2a1824", marginBottom: 6 }}>
                     <span>
                       Uploading {uploadProgress.current} of {uploadProgress.total}
                       {uploadProgress.currentFileName ? ` (${uploadProgress.currentFileName})` : ""}...
                     </span>
-                    <strong style={{ color: "#ff99cc" }}>
+                    <strong style={{ color: "#d94680" }}>
                       {Math.round((uploadProgress.current / uploadProgress.total) * 100)}%
                     </strong>
                   </div>
-                  <div style={{ height: 6, background: "rgba(255, 255, 255, 0.1)", borderRadius: 3, overflow: "hidden" }}>
+                  <div style={{ height: 6, background: "rgba(217, 70, 128, 0.15)", borderRadius: 3, overflow: "hidden" }}>
                     <div style={{
                       height: "100%",
                       width: `${(uploadProgress.current / uploadProgress.total) * 100}%`,
-                      background: "linear-gradient(90deg, #ff66b3, #c9956a)",
+                      background: "linear-gradient(90deg, #d94680, #c97b8a)",
                       transition: "width 0.3s ease"
                     }} />
                   </div>
-                  <span style={{ fontSize: 11, color: "#a89f91", marginTop: 6, display: "block" }}>
+                  <span style={{ fontSize: 11, color: "#6b5665", marginTop: 6, display: "block" }}>
                     Please wait while your files are uploaded and optimized.
                   </span>
                 </div>
@@ -1417,9 +1417,9 @@ export default function AdminPage() {
               {reviews.map((r, idx) => (
                 <div key={r.id || idx} className="admin-item-row">
                   <div className="admin-item-info">
-                    <h4>{r.name} <span style={{ fontSize: 12, color: "#c9956a", fontWeight: 400 }}>• {r.role}</span></h4>
-                    <p style={{ margin: "4px 0", color: "#f5f0e8", fontStyle: "italic" }}>&ldquo;{r.text}&rdquo;</p>
-                    <span style={{ fontSize: 11, color: "#a89f91" }}>{"★".repeat(r.rating || 5)} {r.date}</span>
+                    <h4>{r.name} <span style={{ fontSize: 12, color: "#d94680", fontWeight: 400 }}>• {r.role}</span></h4>
+                    <p style={{ margin: "4px 0", color: "#2a1824", fontStyle: "italic" }}>&ldquo;{r.text}&rdquo;</p>
+                    <span style={{ fontSize: 11, color: "#9c8493" }}>{"★".repeat(r.rating || 5)} {r.date}</span>
                   </div>
                   <button onClick={() => handleDeleteReview(r.id)} className="admin-btn admin-btn-danger" style={{ padding: "6px 12px" }}>
                     Delete
@@ -1467,7 +1467,7 @@ export default function AdminPage() {
                     >
                       📸 Change Photo
                     </button>
-                    {uploading && <span style={{ fontSize: 12, color: "#c9956a", alignSelf: "center" }}>Uploading...</span>}
+                    {uploading && <span style={{ fontSize: 12, color: "#d94680", alignSelf: "center" }}>Uploading...</span>}
                   </div>
                 </div>
               </div>

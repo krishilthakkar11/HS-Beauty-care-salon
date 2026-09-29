@@ -285,7 +285,7 @@ export default function BrandPage() {
       </section>
 
       {/* ── 4. Bridal Packages Section ── */}
-      <section id="bridal" style={{ padding: "14vh 7vw", maxWidth: 1400, margin: "0 auto", background: "radial-gradient(ellipse at top, rgba(201, 149, 106, 0.05) 0%, transparent 70%)" }}>
+      <section id="bridal" style={{ padding: "14vh 7vw", maxWidth: 1400, margin: "0 auto", background: "radial-gradient(ellipse at top, rgba(217, 70, 128, 0.06) 0%, transparent 70%)" }}>
         <div data-reveal style={{ textAlign: "center", marginBottom: 56 }}>
           <p className="kicker">For The Royal Bride</p>
           <h2 style={{ fontSize: "clamp(36px, 4.5vw, 72px)" }}>
@@ -492,7 +492,7 @@ export default function BrandPage() {
             <a
               className="cta-btn"
               href={`tel:${(settings.phone || "+919727961680").replace(/[^0-9+]/g, "")}`}
-              style={{ background: "transparent", border: "1px solid var(--gold)" }}
+              style={{ background: "#ffffff", border: "1.5px solid var(--rose)" }}
             >
               <span>📞 Call Direct</span>
             </a>
