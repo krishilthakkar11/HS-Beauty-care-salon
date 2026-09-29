@@ -45,14 +45,14 @@ export default function BrandPage() {
 
   const scrollServices = (direction: "left" | "right") => {
     if (servicesTrackRef.current) {
-      const scrollAmount = direction === "left" ? -380 : 380;
+      const scrollAmount = direction === "left" ? -430 : 430;
       servicesTrackRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
     }
   };
 
   const scrollBridal = (direction: "left" | "right") => {
     if (bridalTrackRef.current) {
-      const scrollAmount = direction === "left" ? -400 : 400;
+      const scrollAmount = direction === "left" ? -430 : 430;
       bridalTrackRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
     }
   };

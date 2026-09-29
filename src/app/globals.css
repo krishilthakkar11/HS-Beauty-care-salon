@@ -683,7 +683,7 @@ body::after {
   flex-direction: column;
   justify-content: space-between;
   transition: all 0.35s ease;
-  flex: 0 0 78%;
+  flex: 0 0 82%;
   min-height: 280px;
   height: auto;
   scroll-snap-align: start;
@@ -692,7 +692,7 @@ body::after {
 
 @media (min-width: 768px) {
   .service-card {
-    flex: 0 0 380px;
+    flex: 0 0 410px;
   }
 }
 
@@ -931,7 +931,7 @@ body::after {
   flex-direction: column;
   justify-content: space-between;
   transition: all 0.4s ease;
-  flex: 0 0 76%;
+  flex: 0 0 82%;
   min-height: 420px;
   height: auto;
   scroll-snap-align: start;
@@ -940,7 +940,7 @@ body::after {
 
 @media (min-width: 768px) {
   .bridal-card {
-    flex: 0 0 380px;
+    flex: 0 0 410px;
   }
 }
 
